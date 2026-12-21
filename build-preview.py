@@ -12,7 +12,7 @@ subprocess.run([sys.executable,str(root/'src/make.py')],env=env,check=True)
 original='https://yugproftorg-supply-18.kuznecoff-design.chatgpt.site'
 for p in docs.rglob('*.html'):
     s=p.read_text()
-    s=re.sub(r'((?:href|src)=")/(?!/)',r'\1'+base[1:]+'/',s)
+    s=re.sub(r'((?:href|src)=")/(?!/)',r'\1'+base+'/',s)
     s=s.replace(original,url)
     p.write_text(s)
 for p in docs.glob('*.css'):
