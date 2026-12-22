@@ -120,13 +120,20 @@ def request_dialog():
     <div class="dialog-direct"><h3>Или свяжитесь напрямую</h3>{direct_contacts()}<p class="form-note">Мессенджеры скоро будут доступны.</p></div></div></dialog>'''
 
 def facts():
-    return band('<div class="facts"><div><strong>12</strong><span>товарных направлений</span></div><div><strong>1</strong><span>поставщик по заявке</span></div><div><strong>Свой</strong><span>грузовой транспорт</span></div><div><strong class="fact-region">Ростов · ЛНР · ДНР</strong><span>география поставок</span></div></div>', 'facts-band')
+    cards = [
+        ('Boxes', '12 направлений', 'Стройматериалы и оборудование'),
+        ('ClipboardList', 'Один поставщик', 'Комплектация всей заявки'),
+        ('Truck', 'Свой транспорт', 'Доставка на стройплощадку'),
+        ('MapPin', 'География поставок', 'Ростов-на-Дону, ЛНР и ДНР'),
+    ]
+    content = ''.join(f'<div><div class="fact-icon">{icon(sym)}</div><strong>{title}</strong><span>{copy}</span></div>' for sym,title,copy in cards)
+    return band(f'<div class="facts">{content}</div>', 'facts-band')
 
 def product_list(items, ids=False):
     return ''.join(f'<div class="product-line" {f"id={escape(anchor)}" if ids else ""}><strong>{title}</strong><span>{examples}</span></div>' for anchor,title,examples in items)
 
 def assortment():
-    controls = ''.join(f'<button type="button" class="selector-button" id="pick-{i}" aria-controls="panel-{i}">{title}{icon("ChevronDown")}</button>' for i,(title,_,_) in enumerate(groups))
+    controls = ''.join(f'<button type="button" class="selector-button" id="pick-{i}" aria-controls="panel-{i}"><img src="/{file}" alt="" width="48" height="48" loading="lazy" decoding="async"><span>{title}</span></button>' for i,(title,file,_) in enumerate(groups))
     panels = ''.join(f'<article class="selector-panel" id="panel-{i}" aria-labelledby="pick-{i}">{photo(file,title)}<div class="selector-copy"><h3>{title}</h3>{product_list(items)}{button("Подробнее о материалах", "/materials/#"+items[0][0], "text-link")}</div></article>' for i,(title,file,items) in enumerate(groups))
     return band('<div id="materials">'+headline('Что поставляем','В одной заявке можно объединить материалы и оборудование для разных видов работ.')+f'<div class="selector"><div class="selector-controls" aria-label="Направления поставки">{controls}</div><div class="selector-panels">{panels}</div></div></div>', 'assortment')
 
@@ -283,7 +290,7 @@ for key,(url,title,desc,label) in pages.items():
         graph.append({'@type':'Service','name':title.split(' |')[0],'provider':{'@id':origin+'/#organization'},'url':canonical})
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
     robots='index,follow' if public_origin else 'noindex,nofollow'
-    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261222-2"><script type="application/ld+json">{schema}</script></head>'''
+    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261222-3"><script type="application/ld+json">{schema}</script></head>'''
     html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js"></script></body></html>'
     path=dist/url.strip('/')
     path.mkdir(exist_ok=True,parents=True)
