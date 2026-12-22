@@ -168,16 +168,16 @@ footer a:hover{text-decoration:underline}
 .catalog-heading p{margin-top:18px;max-width:56ch;font-size:18px}
 .catalog-list{display:grid;gap:14px}
 .catalog-group{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}
-.catalog-group>summary{display:grid;grid-template-columns:140px minmax(0,1fr) 40px;gap:24px;align-items:center;padding:12px 24px 12px 12px}
+.catalog-group>summary{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:24px;align-items:center;padding:12px 24px 12px 12px}
 .catalog-group>summary:hover,.catalog-group[open]>summary{background:#f2f2ef}
-.catalog-group>summary img{width:140px;height:90px;border-radius:8px}
+.catalog-group>summary img{width:96px;height:96px;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
 .catalog-group h2{font-size:clamp(23px,2.4vw,33px);letter-spacing:-.03em}
 .catalog-group summary p{margin-top:7px;font-size:15px}
 .expand-icon{border:1px solid #d4d4d0;border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
 .catalog-group[open] .expand-icon{background:var(--ink);color:white}
 .catalog-group[open] .expand-icon .ico{transform:rotate(45deg)}
-.catalog-content{border-top:1px solid var(--line);display:grid;grid-template-columns:1.15fr .85fr;gap:36px;padding:30px}
-.catalog-content img{height:100%;min-height:230px;border-radius:10px}
+.catalog-content{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,29vw,360px);gap:clamp(20px,3vw,36px);padding:30px;align-items:start}
+.catalog-content>img{width:100%;height:auto;aspect-ratio:1/1;min-height:0;object-fit:cover;align-self:start;border-radius:10px}
 .catalog-content .product-line{padding:14px 0;scroll-margin-top:24px}
 .catalog-content .product-line strong{font-size:20px}
 .catalog-content .product-line span{font-size:16px}
@@ -252,7 +252,7 @@ footer a:hover{text-decoration:underline}
   .expand-icon{width:28px;height:28px}
   .expand-icon .ico{width:19px;height:19px}
   .catalog-content{grid-template-columns:1fr;gap:16px;padding:20px}
-  .catalog-content img{height:160px;min-height:0}
+  .catalog-content>img{width:min(100%,280px);height:auto;aspect-ratio:1/1;justify-self:start}
   .catalog-content .product-line strong{font-size:18px}
   .catalog-content .product-line span{font-size:15px}
   .compact-cta{display:grid;gap:18px}
