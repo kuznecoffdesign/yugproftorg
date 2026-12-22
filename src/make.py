@@ -152,7 +152,7 @@ steps = [
     ('Truck','Доставка','Привозим заказ собственным транспортом.'),
 ]
 def process():
-    cards = ''.join(f'<article>{icon(sym)}<h3>{title}</h3><p>{copy}</p></article>' for sym,title,copy in steps)
+    cards = ''.join(f'<article><div class="step-node">{icon(sym)}</div><h3>{title}</h3><p>{copy}</p></article>' for sym,title,copy in steps)
     return band(headline('От вашей сметы до материалов на объекте')+f'<div class="steps">{cards}</div>', 'process')
 
 def conditions():
