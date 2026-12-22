@@ -138,6 +138,7 @@ if (brandPause) {
   brandPause.addEventListener('click', () => {
     const paused = document.querySelector('.brand-marquee').classList.toggle('paused');
     brandPause.setAttribute('aria-pressed', String(paused));
-    brandPause.textContent = paused ? 'Продолжить' : 'Приостановить';
+    brandPause.setAttribute('aria-label', paused ? 'Продолжить движение логотипов' : 'Приостановить движение логотипов');
+    brandPause.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
   });
 }
