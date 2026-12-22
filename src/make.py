@@ -136,11 +136,13 @@ def split_feature(title, lead, file, alt, items, href=None, link='', reverse=Fal
     return band(f'<div class="feature-layout {"reverse" if reverse else ""}" {f"id={section_id}" if section_id else ""}>{photo(file,alt)}<div class="feature-copy"><h2>{title}</h2><p>{lead}</p>{entries}{cta}</div></div>', 'dark-band' if dark else '')
 
 def benefits():
-    return band(headline('Закупка через одного поставщика экономит время снабжения')+'''<div class="benefit-grid">
-    <article><span class="benefit-value">Меньше закупок</span><h3>Одна заявка вместо множества запросов</h3><p>Собираем разные товарные группы в одно предложение. Меньше звонков, запросов цен и согласований.</p></article>
-    <article><span class="benefit-value">Один контакт</span><h3>Мы ведём закупку целиком</h3><p>Подбор, проверка доступности, комплектация и согласование замен — через ЮгПрофТорг.</p></article>
-    <article><span class="benefit-value">Своя логистика</span><h3>Доставка по графику объекта</h3><p>Согласуем состав рейса и дату приёмки. Не нужно отдельно организовывать перевозку.</p></article>
-    </div>''', 'benefits')
+    cards = [
+        ('Boxes', 'Все материалы одной заявкой', 'Собираем позиции разных товарных групп в одно предложение. Не нужно отдельно запрашивать цены у нескольких поставщиков.'),
+        ('MessageSquareText', 'Один контакт на всю закупку', 'Подбираем материалы, проверяем наличие и согласуем замены. По всем вопросам вы общаетесь с одним поставщиком.'),
+        ('Truck', 'Доставка своим транспортом', 'Комплектуем заказ и привозим на объект к согласованной дате. Не нужно отдельно искать перевозчика.'),
+    ]
+    items = ''.join(f'<article><div class="benefit-icon">{icon(sym)}</div><h3>{title}</h3><p>{copy}</p></article>' for sym,title,copy in cards)
+    return band(headline('Закупка через одного поставщика экономит время снабжения')+f'<div class="benefit-grid">{items}</div>', 'benefits')
 
 steps = [
     ('ClipboardList','Заявка','Передаёте перечень и объём материалов.'),
