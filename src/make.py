@@ -73,7 +73,8 @@ def headline(title, text=''):
 
 def inner_hero(key, title, lead, file, alt, action='Обсудить поставку'):
     crumb = f'<div class="wrap crumb"><a href="/">Главная</a> / {pages[key][3]}</div>'
-    return crumb + band(f'<div class="inner-hero"><div class="inner-copy"><h1>{title}</h1><p>{lead}</p>{button(action)}</div>{photo(file, alt)}</div>', 'inner-band')
+    hero_img = f'<img class="hero-cutout" src="/{file}" alt="{escape(alt)}" fetchpriority="high" decoding="async" width="1100" height="733">'
+    return crumb + band(f'<div class="inner-hero"><div class="inner-copy"><h1>{title}</h1><p>{lead}</p>{button(action)}</div><div class="inner-visual">{hero_img}</div></div>', 'inner-band')
 
 def request_button(text='Запросить расчёт', category='', cls='cta'):
     return f'<a class="{cls}" href="#request" data-request="{escape(category,quote=True)}" aria-haspopup="dialog">{text}</a>'
@@ -185,13 +186,17 @@ def conditions():
     return band(f'<div class="condition-editorial"><div class="condition-intro"><h2>До заказа согласуем условия поставки</h2><p>Чтобы сравнить предложения, важно знать не только цену материала, но и итоговую стоимость поставки на объект.</p>{request_button("Получить предложение")}</div><div class="condition-list">{content}</div>{photo("samples.webp","Образцы материалов и проектная спецификация","condition-photo")}</div>', 'conditions-band')
 
 def faq(items, title='Частые вопросы'):
-    blocks = ''.join(f'<article class="faq-card"><h3>{question}</h3><p>{answer}</p></article>' for question,answer in items)
-    return band(f'<div class="faq-layout faq-editorial"><div class="faq-intro"><h2>{title}</h2><p>Не нашли ответ на свой вопрос? Обсудим вашу заявку напрямую.</p><a class="text-link" href="tel:{phone}">{icon("Phone")} Позвонить</a></div><div class="faq-static">{blocks}</div></div>','faq-band')
+    blocks = ''.join(f'<details class="faq-card"><summary><span>{question}</span><span class="faq-toggle">{icon("Plus")}</span></summary><p>{answer}</p></details>' for question,answer in items)
+    return band(f'<div class="faq-layout faq-editorial"><div class="faq-intro"><h2>{title}</h2><p>Остались вопросы по вашему объекту? Обсудим напрямую.</p><a class="text-link" href="tel:{phone}">{icon("Phone")} Позвонить</a></div><div class="faq-list">{blocks}</div></div>','faq-band')
 
 common_questions = [
-    ('Можно заказать только часть сметы?', 'Да. Передайте перечень на один этап или несколько групп материалов.'),
-    ('Можно заказать конкретную марку?', 'Да, укажите производителя и артикул. Проверим доступность. Если потребуется аналог, согласуем его с вами.'),
-    ('Как узнать цену и срок поставки?', 'Пришлите спецификацию и адрес объекта. Рассчитаем доступные позиции и обсудим условия доставки.'),
+    ('Можно объединить разные материалы в одной заявке?', 'Да. Пришлите общий список: отделочные и инженерные материалы, крепёж, инструмент и другие позиции. Проверим возможность поставки по каждому наименованию.'),
+    ('Можно заказать только часть сметы?', 'Да. Передайте перечень на один этап строительства или отдельную товарную группу. Необязательно передавать всю закупку объекта.'),
+    ('Что делать, если нужна конкретная марка?', 'Укажите производителя и артикул. Проверим доступность. Если потребуется аналог, согласуем его с вами до закупки.'),
+    ('Как узнать цену и срок поставки?', 'Пришлите список или спецификацию, количество, адрес объекта и нужную дату. Рассчитаем доступные позиции и уточним условия доставки.'),
+    ('Можно доставлять материалы несколькими партиями?', 'Да, обсудим состав каждой партии и даты по вашему графику работ. Возможность и стоимость каждого рейса согласуем заранее.'),
+    ('Куда доставляете материалы?', 'Работаем по Ростову-на-Дону, ЛНР и ДНР. Возможность рейса и стоимость зависят от адреса, объёма и условий приёмки.'),
+    ('Какие условия оплаты и документы?', 'Порядок оплаты, необходимые документы и условия сделки согласуем до заказа. Сообщите требования вашей организации при обращении.'),
 ]
 delivery_items = [
     ('Truck','Собственные грузовые машины','Организуем транспорт с учётом объёма заказа.'),
@@ -222,19 +227,25 @@ def brands():
 
 def decision_compare():
     rows=[
-        ('Поиск и расчёт','Запросы нескольким продавцам, сопоставление предложений и единиц измерения.','Передаёте общую ведомость, получаете согласованный перечень доступных материалов.'),
-        ('Изменения в смете','Повторные запросы и согласования по отдельным позициям.','Уточняем изменения в общей заявке и предлагаем варианты для согласования.'),
-        ('Отгрузка','Необходимо самостоятельно координировать готовность и транспорт разных продавцов.','Согласуем состав партии и рейс собственным транспортом.'),
-        ('Контроль','Контакты и переписка распределены между контрагентами.','Одно окно для обсуждения комплектации и графика заказа.'),
+        ('Отдельные запросы цен','Запрашивать цены и наличие у разных продавцов, сопоставлять предложения.','Один список на расчёт','Отправляете общую спецификацию. Мы проверяем доступность и рассчитываем согласованный перечень.'),
+        ('Повторные согласования','При изменениях в смете снова обращаться к отдельным поставщикам.','Замены в общей заявке','Уточняем изменения и предлагаем варианты на согласование до закупки.'),
+        ('Координация перевозок','Самостоятельно согласовывать готовность заказов и транспорт.','Своя логистика','Комплектуем согласованную партию и планируем рейс собственным транспортом.'),
+        ('Несколько контактов','Вести переписку и уточнять статус у разных контрагентов.','Один контакт по поставке','Обсуждаете состав заказа и график с ЮгПрофТорг.'),
     ]
     cards = []
-    for index,title in [(1,'Самостоятельные закупки'),(2,'С ЮгПрофТорг')]:
-        lines = ''.join(f'<div class="compare-task"><strong>{row[0]}</strong><p>{row[index]}</p></div>' for row in rows)
-        cards.append(f'<article class="compare-card compare-{index}"><h3>{title}</h3>{lines}</article>')
-    return band(headline('Что меняется при работе через одного поставщика','Не обязательно отказываться от своего отдела снабжения. Мы можем взять на себя часть его операционной работы.')+f'<div class="compare-cards">{"".join(cards)}</div>','comparison-band')
+    for side,title,mark in [(0,'Закупки у разных поставщиков','X'),(1,'С ЮгПрофТорг','Check')]:
+        lines = ''.join(f'<div class="compare-task"><span class="compare-mark">{icon(mark)}</span><div><strong>{row[side*2]}</strong><p>{row[side*2+1]}</p></div></div>' for row in rows)
+        cards.append(f'<article class="compare-card compare-{side+1}"><h3>{title}</h3>{lines}</article>')
+    return band(headline('Меньше отдельных закупок — проще контролировать поставку','Передайте нам работу с перечнем материалов, сохранив контроль над составом, ценой и сроками.')+f'<div class="compare-cards">{"".join(cards)}</div>','comparison-band')
 
 def supply_example():
-    return band("""<div class="work-example"><div class="work-copy"><h2>Как выглядит закупка по одной ведомости</h2><p>Например, подрядчик готовит объект к чистовой отделке и инженерному монтажу. Все позиции можно передать в одной заявке, даже если они относятся к разным товарным группам.</p>"""+request_button('Рассчитать свой перечень','Комплексная закупка','cta orange')+"""</div><div class="work-sheet"><div class="sheet-header"><strong>Пример состава заявки</strong><span>Без цен и объёмов</span></div><div class="sheet-line"><span>Отделка</span><strong>Смеси, плитка, стеновые покрытия</strong></div><div class="sheet-line"><span>Инженерные системы</span><strong>Кабель, сантехника, комплектующие</strong></div><div class="sheet-line"><span>Монтаж</span><strong>Крепёж, оснастка и инструмент</strong></div><div class="sheet-result">"""+icon('FileCheck2')+"""<div><strong>Что обсуждаем в ответ</strong><p>Перечень доступных позиций, допустимые замены, общую стоимость и очередность доставки.</p></div></div></div></div>""",'example-band')
+    goods=[
+        ('g0.webp','Отделочные материалы','Смеси, плитка, покрытия'),
+        ('g2.webp','Инженерные системы','Кабель, сантехника, комплектующие'),
+        ('drill.webp','Монтаж','Крепёж, оснастка и инструмент'),
+    ]
+    tiles=''.join(f'<div class="bundle-item">{photo(file,title)}<div><strong>{title}</strong><span>{desc}</span></div></div>' for file,title,desc in goods)
+    return band(f'<div class="work-example bundle-example"><div class="work-copy"><h2>Разные материалы — одна заявка</h2><p>Не нужно отправлять отдельный запрос на каждый вид работ. Объедините всё, что требуется объекту, в одном списке или приложите готовую смету.</p>{request_button("Рассчитать свой перечень","Комплексная закупка","cta orange")}</div><div class="bundle-visual"><div class="bundle-inputs">{tiles}</div><div class="bundle-connector" aria-hidden="true"><span></span><i></i></div><div class="bundle-output">{icon("ClipboardList")}<div><strong>Одна заявка на расчёт</strong><span>Проверим наличие, согласуем состав, стоимость и поставку.</span></div></div></div></div>','example-band')
 
 def material_sets():
     sets=[
@@ -259,7 +270,7 @@ def first_order():
 
 main_home = home_hero + facts() + assortment() + market_evidence() + benefits() + split_feature('Комплексное снабжение строительных организаций','ЮгПрофТорг берёт на себя подбор, закупку и доставку материалов для вашего объекта.','supply-dispatch.webp','Иллюстрация комплектации заказа',supply_items,'/snabzhenie/','Подробнее о снабжении',dark=True) + process() + split_feature('Доставим материалы прямо на стройку','Согласуем рейс с готовностью заказа и вашим графиком работ.','truck.webp','Иллюстрация грузовой доставки на стройку',delivery_items,'/dostavka/','Подробнее о доставке',reverse=True) + conditions() + faq(common_questions) + contact()
 
-main_supply = inner_hero('supply','Комплексное снабжение строительных объектов','От закупки материалов на отдельный вид работ до поставок по графику строительства. Работаем по вашей спецификации: подбираем, комплектуем и привозим заказ.','supply-dispatch.webp','Иллюстрация подготовки материалов к отгрузке','Отправить спецификацию')
+main_supply = inner_hero('supply','Комплексное снабжение строительных объектов','От закупки материалов на отдельный вид работ до поставок по графику строительства. Работаем по вашей спецификации: подбираем, комплектуем и привозим заказ.','hero-supply.png','Предметная иллюстрация комплекта строительных материалов','Отправить спецификацию')
 main_supply += decision_compare()
 main_supply += format_cards('Какой формат снабжения вам нужен?',[
     ('samples.webp','Материалы и спецификация','Разовая закупка','Когда нужен определённый объём материалов для объекта или этапа работ.','<li>Одна ведомость на расчёт</li><li>Согласование состава, цены и доставки</li><li>Поставка согласованной партии</li>','Рассчитать закупку'),
@@ -279,7 +290,7 @@ catalog = ''
 for i,(title,file,items) in enumerate(groups):
     catalog += f'<article class="catalog-detail-card" id="group-{i}"><div class="catalog-detail-image">{photo(file,title)}</div><div class="catalog-detail-copy"><h2>{title}</h2>{product_list(items,True)}{request_button("Запросить расчёт",title,"text-link")}</div></article>'
 
-main_materials = inner_hero('materials','Строительные материалы и оборудование','От отделки и инженерных систем до инструмента и крепежа. Поставляем материалы по спецификации, проверяем нужные марки и подбираем варианты под требования проекта.','samples.webp','Образцы строительных материалов и проект','Запросить расчёт')
+main_materials = inner_hero('materials','Строительные материалы и оборудование','От отделки и инженерных систем до инструмента и крепежа. Поставляем материалы по спецификации, проверяем нужные марки и подбираем варианты под требования проекта.','hero-materials.png','Предметная иллюстрация ассортимента стройматериалов и оборудования','Запросить расчёт')
 main_materials += band(headline('Ассортимент','12 товарных направлений. Укажите нужные позиции, артикулы и количество — проверим возможность поставки.')+'<div class="catalog-list" id="materials">'+catalog+'</div>', 'catalog-band')
 main_materials += material_sets() + brands()
 main_materials += split_feature('Нужна точная марка или допустим аналог?','При подборе важно сохранить требования проекта, а не только найти товар с похожим названием.','supply-dispatch.webp','Иллюстрация комплектации заказа',[
@@ -292,7 +303,7 @@ main_materials += practical_panel('Как получить точный расч
     ('CalendarDays','Куда и когда доставить','Адрес объекта и желаемая дата; отдельно укажите, если нужны разные партии.')],'Приложить спецификацию')
 main_materials += faq([('Что делать, если нужной позиции нет в списке?','Пришлите марку или описание. Проверим возможность поставки — перечень на странице не является полным складским каталогом.'),('Есть ли фиксированный прайс-лист?','Цена зависит от конкретных позиций, количества и условий. Сравнивайте предложения с учётом цены за одинаковую единицу, комплектности и доставки до объекта.'),('Можно ли заказать продукцию разных производителей?','Да, пришлите общий список. Проверим доступность каждой марки и согласуем состав.'),('Обязательно ли иметь артикулы?','Нет. Пришлите характеристики, проектную спецификацию или понятное описание. Недостающие параметры уточним.'),('Можно ли заказать только одну товарную группу?','Да, не требуется комплектовать весь объект. Возможность поставки и условия уточним по вашему объёму.')])+contact()
 
-main_delivery = inner_hero('delivery','Доставка строительных материалов на объект','Доставляем заказ собственным грузовым транспортом. Согласуем состав рейса, стоимость и условия приёмки до отгрузки.','truck.webp','Иллюстрация доставки материалов','Уточнить доставку')
+main_delivery = inner_hero('delivery','Доставка строительных материалов на объект','Доставляем заказ собственным грузовым транспортом. Согласуем состав рейса, стоимость и условия приёмки до отгрузки.','hero-delivery.png','Иллюстрация грузового транспорта с комплектом материалов','Уточнить доставку')
 main_delivery += band('<div class="delivery-regions"><div><h2>Куда доставляем</h2><p>Для расчёта сообщите точный адрес объекта: возможность рейса и стоимость зависят от маршрута и груза.</p></div><div>'+''.join(f'<div>{icon("MapPin")}<strong>{region}</strong></div>' for region in ['Ростов-на-Дону','ЛНР','ДНР'])+'</div></div>')
 main_delivery += format_cards('Доставить всё сразу или по графику?',[
     ('truck.webp','Грузовой транспорт','Одна партия','Когда площадка готова принять весь согласованный объём.','<li>Один согласованный перечень груза</li><li>Уточняем дату и условия приёмки</li>','Уточнить рейс'),
@@ -305,7 +316,7 @@ main_delivery += practical_panel('Что нужно сообщить для ра
 main_delivery += delivery_receipt()
 main_delivery += faq([('Входит ли разгрузка в стоимость?','Порядок разгрузки и необходимость техники согласуем отдельно до рейса. Не считайте услугу включённой, пока она не согласована.'),('Можно ли перенести дату?','Сообщите новую дату как можно раньше. Возможность переноса зависит от готовности заказа и транспорта.'),('Как принимать материалы?','При приёмке сверьте фактическое количество и состояние товара с согласованным перечнем. Если есть расхождения, сообщите поставщику.'),('Как узнать стоимость доставки?','Назовите адрес и объём. Стоимость рейса согласуем до отгрузки.')])+contact()
 
-main_about = inner_hero('about','ЮгПрофТорг — поставщик для строительных организаций','Комплектуем закупки подрядчиков и застройщиков материалами и оборудованием. Работаем по заявке и доставляем заказы собственным транспортом.','m5.webp','Иллюстрация склада строительных материалов','Связаться с нами')
+main_about = inner_hero('about','ЮгПрофТорг — поставщик для строительных организаций','Комплектуем закупки подрядчиков и застройщиков материалами и оборудованием. Работаем по заявке и доставляем заказы собственным транспортом.','hero-about.png','Предметная композиция из строительных материалов и проектной документации','Связаться с нами')
 main_about += about_scope()
 main_about += band(headline('С кем работаем')+'<div class="audience-list">'+''.join(f'<article>{icon(sym)}<h3>{title}</h3><p>{copy}</p></article>' for sym,title,copy in [('Building2','Застройщики','Материалы для объекта и поставки к согласованным этапам.'),('Boxes','Генподрядчики','Комплектация разнородных групп товаров по общей спецификации.'),('ListChecks','Специализированные подрядчики','Закупки под отдельный вид работ: отделку, кровлю, инженерные системы.')])+'</div>')
 main_about += practical_panel('Что можно уточнить о поставщике до заказа','При первом обращении предлагаем обсудить условия вашей закупки и запросить необходимые документы.',[
@@ -314,7 +325,7 @@ main_about += practical_panel('Что можно уточнить о поста�
     ('Truck','Логистика и передача товара','Уточните способ доставки, место передачи заказа и ответственного за приёмку.')],'Запросить информацию',cls='practical-contrast')
 main_about += band('<div class="compact-cta"><div><h2>Презентация компании</h2><p>Направления поставки, формат работы и контактные данные.</p></div>'+button('Открыть PDF','/yugproftorg.pdf')+'</div>')
 main_about += first_order() + contact()
-main_contact = '<div class="wrap crumb"><a href="/">Главная</a> / Контакты</div>'+band('<div class="catalog-heading"><h1>Контакты ЮгПрофТорг</h1><p>Обсудите закупку с отделом снабжения или отправьте готовую спецификацию.</p></div><div class="contact-grid"><article>'+icon('Phone')+'<h2>Телефоны</h2><a href="tel:'+phone+'">8 (929) 819-22-22</a><a href="tel:+79034305999">8 (903) 430-59-99</a></article><article>'+icon('Mail')+'<h2>Почта</h2><a href="mailto:'+email+'">'+email+'</a><p>Для заявки со сметой укажите объект и желаемую дату поставки.</p></article><article>'+icon('MapPin')+'<h2>География</h2><p>Ростов-на-Дону, ЛНР и ДНР</p><a class="text-link" href="/dostavka/">Подробнее о доставке</a></article></div>')+band('<div class="compact-cta"><div><h2>Готовите заявку на поставку?</h2><p>В бланке можно указать наименование, количество и требования к материалам. Добавьте адрес объекта и нужную дату. Реквизиты и условия сделки запрашивайте по телефону или почте.</p></div>'+button('Скачать бланк Excel','/zayavka.xlsx')+'</div>','soft-band')+contact()
+main_contact = inner_hero('contact','Контакты ЮгПрофТорг','Обсудите закупку с отделом снабжения или отправьте готовую спецификацию.','hero-contact.png','Иллюстрация телефона и проектной документации','Отправить заявку')+band('<div class="contact-grid"><article>'+icon('Phone')+'<h2>Телефоны</h2><a href="tel:'+phone+'">8 (929) 819-22-22</a><a href="tel:+79034305999">8 (903) 430-59-99</a></article><article>'+icon('Mail')+'<h2>Почта</h2><a href="mailto:'+email+'">'+email+'</a><p>Для заявки со сметой укажите объект и желаемую дату поставки.</p></article><article>'+icon('MapPin')+'<h2>География</h2><p>Ростов-на-Дону, ЛНР и ДНР</p><a class="text-link" href="/dostavka/">Подробнее о доставке</a></article></div>')+band('<div class="compact-cta"><div><h2>Готовите заявку на поставку?</h2><p>В бланке можно указать наименование, количество и требования к материалам. Добавьте адрес объекта и нужную дату. Реквизиты и условия сделки запрашивайте по телефону или почте.</p></div>'+button('Скачать бланк Excel','/zayavka.xlsx')+'</div>','soft-band')+contact()
 
 def legal_page(key, content):
     draft_note = '' if legal_approved else '<p class="legal-draft"><strong>Проект для закрытого предпросмотра.</strong> Реквизиты оператора и фактические условия обработки должны быть подтверждены до публичного запуска. Документ пока не утверждён.</p>'
@@ -379,8 +390,8 @@ for key,(url,title,desc,label) in pages.items():
         graph.append({'@type':'Service','name':title.split(' |')[0],'provider':{'@id':origin+'/#organization'},'url':canonical})
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
     robots='index,follow' if public_origin else 'noindex,nofollow'
-    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261228-1"><script type="application/ld+json">{schema}</script></head>'''
-    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261228-1"></script></body></html>'
+    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261228-2"><script type="application/ld+json">{schema}</script></head>'''
+    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261228-2"></script></body></html>'
     path=dist/url.strip('/')
     path.mkdir(exist_ok=True,parents=True)
     (path/'index.html').write_text(html)

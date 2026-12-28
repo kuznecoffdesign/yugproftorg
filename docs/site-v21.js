@@ -110,7 +110,7 @@ if (brandPause) {
 
 // Reveal each visual unit once, without affecting users who prefer less motion.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const selector = '.hero .split>div, .section-head, .facts>div, .catalog-card, .catalog-detail-card, .catalog-bottom, .feature-layout>img, .feature-copy, .benefit-grid article, .market-heading, .market-numbers article, .market-bottom, .steps article, .condition-intro, .condition-item, .condition-photo, .faq-intro, .faq-card, .inline-intro, .inline-form, .inline-direct, .format-grid article, .practical-intro, .practical-row, .compare-card, .work-copy, .work-sheet, .set-grid article, .shipment-grid article, .receipt-flow article, .delivery-regions>div, .inner-hero>*, .scope-layout>*, .audience-list article, .first-order>div, .compact-cta';
+  const selector = '.hero .split>div, .section-head, .facts>div, .catalog-card, .catalog-detail-card, .catalog-bottom, .feature-layout>img, .feature-copy, .benefit-grid article, .market-heading, .market-numbers article, .market-bottom, .steps article, .condition-intro, .condition-item, .condition-photo, .faq-intro, .faq-card, .inline-intro, .inline-form, .inline-direct, .format-grid article, .practical-intro, .practical-row, .compare-card, .work-copy, .bundle-visual, .set-grid article, .shipment-grid article, .receipt-flow article, .delivery-regions>div, .inner-hero>*, .scope-layout>*, .audience-list article, .first-order>div, .compact-cta';
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
