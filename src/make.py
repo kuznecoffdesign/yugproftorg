@@ -147,9 +147,8 @@ def product_list(items, ids=False):
     return ''.join(f'<div class="product-line" {f"id={escape(anchor)}" if ids else ""}><strong>{title}</strong><span>{examples}</span>{f"<small>Для расчёта: {catalog_details[anchor]}</small>" if ids else ""}</div>' for anchor,title,examples in items)
 
 def assortment():
-    controls = ''.join(f'<button type="button" class="selector-button" id="pick-{i}" aria-controls="panel-{i}"><img src="/{file}" alt="" width="48" height="48" loading="lazy" decoding="async"><span>{title}</span></button>' for i,(title,file,_) in enumerate(groups))
-    panels = ''.join(f'<article class="selector-panel" id="panel-{i}" aria-labelledby="pick-{i}">{photo(file,title)}<div class="selector-copy"><h3>{title}</h3>{product_list(items)}{button("Подробнее о материалах", "/materials/#"+items[0][0], "text-link")}</div></article>' for i,(title,file,items) in enumerate(groups))
-    return band('<div id="materials">'+headline('Что поставляем','В одной заявке можно объединить материалы и оборудование для разных видов работ.')+f'<div class="selector"><div class="selector-controls" aria-label="Направления поставки">{controls}</div><div class="selector-panels">{panels}</div></div></div>', 'assortment')
+    cards = ''.join(f'<a class="catalog-card catalog-card-{i}" href="/materials/#{items[0][0]}"><div class="catalog-card-photo">{photo(file,title)}<span class="catalog-arrow" aria-hidden="true">↗</span></div><div class="catalog-card-copy"><h3>{title}</h3><ul>{{items_html}}</ul></div></a>'.replace('{items_html}', ''.join(f'<li>{item[1]}</li>' for item in items)) for i,(title,file,items) in enumerate(groups))
+    return band('<div id="materials">'+headline('Что поставляем','Строительные материалы и оборудование — по отдельным направлениям или в одной заявке.')+f'<div class="catalog-mosaic">{cards}</div><div class="catalog-bottom"><p>Нужны конкретные марки или позиции из разных групп?</p>{request_button("Рассчитать список","","cta orange")}{button("Весь ассортимент","/materials/","text-link")}</div></div>', 'assortment')
 
 def split_feature(title, lead, file, alt, items, href=None, link='', reverse=False, dark=False, section_id=''):
     entries = ''.join(f'<div class="feature-item">{icon(symbol)}<div><h3>{heading}</h3><p>{body}</p></div></div>' for symbol,heading,body in items)
@@ -178,16 +177,16 @@ def process():
 
 def conditions():
     items = [
-        ('FileText','Стоимость','Рассчитываем по ассортименту, количеству и условиям доставки.'),
-        ('CalendarDays','Сроки','Согласуем время комплектации и график рейсов.'),
-        ('FileCheck2','Оплата и документы','Условия расчёта и комплект документов согласуем до заказа.'),
+        ('FileText','Стоимость','Сверяем цены и количество позиций, учитываем согласованную доставку.'),
+        ('CalendarDays','Сроки','Уточняем готовность материалов и график рейсов.'),
+        ('FileCheck2','Оплата и документы','Согласуем порядок расчёта и комплект документов до заказа.'),
     ]
-    content = ''.join(f'<article>{icon(sym)}<h3>{title}</h3><p>{copy}</p></article>' for sym,title,copy in items)
-    return band(headline('Условия сотрудничества')+f'<div class="condition-grid">{content}</div>', 'soft-band')
+    content = ''.join(f'<article class="condition-item">{icon(sym)}<div><h3>{title}</h3><p>{copy}</p></div></article>' for sym,title,copy in items)
+    return band(f'<div class="condition-editorial"><div class="condition-intro"><h2>До заказа согласуем условия поставки</h2><p>Чтобы сравнить предложения, важно знать не только цену материала, но и итоговую стоимость поставки на объект.</p>{request_button("Получить предложение")}</div><div class="condition-list">{content}</div>{photo("samples.webp","Образцы материалов и проектная спецификация","condition-photo")}</div>', 'conditions-band')
 
 def faq(items, title='Частые вопросы'):
-    blocks = ''.join(f'<details><summary>{question}{icon("ChevronDown")}</summary><p>{answer}</p></details>' for question,answer in items)
-    return band(f'<div class="faq-layout"><h2>{title}</h2><div class="faq-list">{blocks}</div></div>')
+    blocks = ''.join(f'<article class="faq-card"><h3>{question}</h3><p>{answer}</p></article>' for question,answer in items)
+    return band(f'<div class="faq-layout faq-editorial"><div class="faq-intro"><h2>{title}</h2><p>Не нашли ответ на свой вопрос? Обсудим вашу заявку напрямую.</p><a class="text-link" href="tel:{phone}">{icon("Phone")} Позвонить</a></div><div class="faq-static">{blocks}</div></div>','faq-band')
 
 common_questions = [
     ('Можно заказать только часть сметы?', 'Да. Передайте перечень на один этап или несколько групп материалов.'),
@@ -228,8 +227,11 @@ def decision_compare():
         ('Отгрузка','Необходимо самостоятельно координировать готовность и транспорт разных продавцов.','Согласуем состав партии и рейс собственным транспортом.'),
         ('Контроль','Контакты и переписка распределены между контрагентами.','Одно окно для обсуждения комплектации и графика заказа.'),
     ]
-    blocks=''.join(f'<div class="compare-line"><h3>{label}</h3><p>{alone}</p><p>{partner}</p></div>' for label,alone,partner in rows)
-    return band(headline('Что меняется при работе через одного поставщика','Не обязательно отказываться от своего отдела снабжения. Мы можем взять на себя часть его операционной работы.')+f'<div class="compare-panel"><div class="compare-header"><span>Задача</span><strong>Самостоятельные закупки</strong><strong>С ЮгПрофТорг</strong></div>{blocks}</div>','comparison-band')
+    cards = []
+    for index,title in [(1,'Самостоятельные закупки'),(2,'С ЮгПрофТорг')]:
+        lines = ''.join(f'<div class="compare-task"><strong>{row[0]}</strong><p>{row[index]}</p></div>' for row in rows)
+        cards.append(f'<article class="compare-card compare-{index}"><h3>{title}</h3>{lines}</article>')
+    return band(headline('Что меняется при работе через одного поставщика','Не обязательно отказываться от своего отдела снабжения. Мы можем взять на себя часть его операционной работы.')+f'<div class="compare-cards">{"".join(cards)}</div>','comparison-band')
 
 def supply_example():
     return band("""<div class="work-example"><div class="work-copy"><h2>Как выглядит закупка по одной ведомости</h2><p>Например, подрядчик готовит объект к чистовой отделке и инженерному монтажу. Все позиции можно передать в одной заявке, даже если они относятся к разным товарным группам.</p>"""+request_button('Рассчитать свой перечень','Комплексная закупка','cta orange')+"""</div><div class="work-sheet"><div class="sheet-header"><strong>Пример состава заявки</strong><span>Без цен и объёмов</span></div><div class="sheet-line"><span>Отделка</span><strong>Смеси, плитка, стеновые покрытия</strong></div><div class="sheet-line"><span>Инженерные системы</span><strong>Кабель, сантехника, комплектующие</strong></div><div class="sheet-line"><span>Монтаж</span><strong>Крепёж, оснастка и инструмент</strong></div><div class="sheet-result">"""+icon('FileCheck2')+"""<div><strong>Что обсуждаем в ответ</strong><p>Перечень доступных позиций, допустимые замены, общую стоимость и очередность доставки.</p></div></div></div></div>""",'example-band')
@@ -255,12 +257,14 @@ def about_scope():
 def first_order():
     return band(headline('Начните с одной закупки','Чтобы оценить, подходит ли ЮгПрофТорг вашему объекту, не нужно сразу передавать все снабжение.')+"""<div class="first-order"><div><h3>Что можно проверить при первом обращении</h3><ul><li>Можем ли закрыть ваш список или отдельный раздел.</li><li>Как устроен подбор и согласование изменений.</li><li>Как предложенная цена и сроки соотносятся с вашими условиями.</li><li>Какие документы и условия расчёта доступны для вашей организации.</li></ul></div><div><h3>Отправьте текущую заявку</h3><p>Начните с реальной потребности объекта. Это позволит сравнить предложение без абстрактных обещаний.</p>"""+request_button('Отправить список','','cta orange')+"""</div></div>""",'soft-band')
 
-main_home = home_hero + facts() + assortment() + split_feature('Комплексное снабжение строительных организаций','ЮгПрофТорг берёт на себя подбор, закупку и доставку материалов для вашего объекта.','supply-dispatch.webp','Иллюстрация комплектации заказа',supply_items,'/snabzhenie/','Подробнее о снабжении',dark=True) + benefits() + market_evidence() + process() + split_feature('Доставим материалы прямо на стройку','Согласуем рейс с готовностью заказа и вашим графиком работ.','truck.webp','Иллюстрация грузовой доставки на стройку',delivery_items,'/dostavka/','Подробнее о доставке',reverse=True) + conditions() + faq(common_questions) + contact()
+main_home = home_hero + facts() + assortment() + market_evidence() + benefits() + split_feature('Комплексное снабжение строительных организаций','ЮгПрофТорг берёт на себя подбор, закупку и доставку материалов для вашего объекта.','supply-dispatch.webp','Иллюстрация комплектации заказа',supply_items,'/snabzhenie/','Подробнее о снабжении',dark=True) + process() + split_feature('Доставим материалы прямо на стройку','Согласуем рейс с готовностью заказа и вашим графиком работ.','truck.webp','Иллюстрация грузовой доставки на стройку',delivery_items,'/dostavka/','Подробнее о доставке',reverse=True) + conditions() + faq(common_questions) + contact()
 
 main_supply = inner_hero('supply','Комплексное снабжение строительных объектов','От закупки материалов на отдельный вид работ до поставок по графику строительства. Работаем по вашей спецификации: подбираем, комплектуем и привозим заказ.','supply-dispatch.webp','Иллюстрация подготовки материалов к отгрузке','Отправить спецификацию')
+main_supply += decision_compare()
 main_supply += format_cards('Какой формат снабжения вам нужен?',[
     ('samples.webp','Материалы и спецификация','Разовая закупка','Когда нужен определённый объём материалов для объекта или этапа работ.','<li>Одна ведомость на расчёт</li><li>Согласование состава, цены и доставки</li><li>Поставка согласованной партии</li>','Рассчитать закупку'),
     ('m5.webp','Комплектация материалов','Поставки по этапам строительства','Когда закупки повторяются и материалы нужны к разным датам.','<li>Обсуждаем потребность по этапам</li><li>Согласуем состав и даты партий</li><li>Уточняем изменения по мере работ</li>','Обсудить график')])
+main_supply += supply_example()
 main_supply += practical_panel('Что вы получаете до закупки','Коммерческое предложение, по которому можно сверить заказ с вашей сметой и принять решение.',[
     ('ListChecks','Состав заказа','Наименования и количество доступных позиций. Если какой-то позиции нет, обсуждаем альтернативу отдельно.'),
     ('FileText','Цена материалов и доставка','Согласуем цену на комплект и стоимость рейса, чтобы можно было сравнить общую сумму закупки.'),
@@ -269,16 +273,14 @@ main_supply += split_feature('Вы контролируете состав за�
     ('FileSearch','Подбираем позиции','По маркам, артикулам или характеристикам из вашей ведомости.'),
     ('ListChecks','Согласуем отклонения','Если требуется замена, показываем вариант и согласуем его с вами до закупки.'),
     ('Truck','Организуем поставку','Комплектуем заказ и согласуем рейсы с ответственным за приёмку.')],'/materials/','Посмотреть ассортимент',reverse=True)
-main_supply += decision_compare() + supply_example()
 main_supply += faq([('Можно передать только часть закупок?','Да, отправьте перечень нужных материалов. Необязательно передавать снабжение всего объекта.'),('Что делать, если смета меняется?','Передайте актуализированный перечень. Уточним изменения, доступность и стоимость до согласования следующей партии.'),('Можно ли использовать конкретные марки из проекта?','Да. Укажите производителя, артикул и характеристики. Возможность поставки проверим по заявке.'),('Какие условия оплаты?','Оплату, документы и прочие условия сделки согласуем в предложении до заказа.'),('Как согласовать несколько поставок?','Укажите приоритетные материалы и желаемые даты. Обсудим состав каждой партии и рейс.')])+contact()
-# Catalogue has full, visible product names, with illustrative examples inside the expandable sections.
+# All product groups are visible, with compact images and individual anchor links.
 catalog = ''
 for i,(title,file,items) in enumerate(groups):
-    tags = ' · '.join(x[1] for x in items)
-    catalog += f'<details class="catalog-group"><summary>{photo(file,title)}<div><h2>{title}</h2><p>{tags}</p></div><span class="expand-icon">{icon("Plus")}</span></summary><div class="catalog-content"><div>{product_list(items,True)}<p class="small-note">Примеры позиций. Конкретную номенклатуру, наличие и цену проверяем по заявке.</p>{request_button("Запросить расчёт",title)}</div>{photo(file,title)}</div></details>'
+    catalog += f'<article class="catalog-detail-card" id="group-{i}"><div class="catalog-detail-image">{photo(file,title)}</div><div class="catalog-detail-copy"><h2>{title}</h2>{product_list(items,True)}{request_button("Запросить расчёт",title,"text-link")}</div></article>'
 
 main_materials = inner_hero('materials','Строительные материалы и оборудование','От отделки и инженерных систем до инструмента и крепежа. Поставляем материалы по спецификации, проверяем нужные марки и подбираем варианты под требования проекта.','samples.webp','Образцы строительных материалов и проект','Запросить расчёт')
-main_materials += band(headline('Ассортимент','Выберите направление: внутри — группы товаров, с которыми работаем.')+'<div class="catalog-list" id="materials">'+catalog+'</div>', 'catalog-band')
+main_materials += band(headline('Ассортимент','12 товарных направлений. Укажите нужные позиции, артикулы и количество — проверим возможность поставки.')+'<div class="catalog-list" id="materials">'+catalog+'</div>', 'catalog-band')
 main_materials += material_sets() + brands()
 main_materials += split_feature('Нужна точная марка или допустим аналог?','При подборе важно сохранить требования проекта, а не только найти товар с похожим названием.','supply-dispatch.webp','Иллюстрация комплектации заказа',[
     ('FileSearch','Товар по артикулу','Проверяем возможность поставки конкретной марки и модели.'),
@@ -295,11 +297,12 @@ main_delivery += band('<div class="delivery-regions"><div><h2>Куда дост�
 main_delivery += format_cards('Доставить всё сразу или по графику?',[
     ('truck.webp','Грузовой транспорт','Одна партия','Когда площадка готова принять весь согласованный объём.','<li>Один согласованный перечень груза</li><li>Уточняем дату и условия приёмки</li>','Уточнить рейс'),
     ('g5.webp','Материалы на строительной площадке','Несколько партий','Когда материалы нужны по мере выполнения работ или негде разместить весь объём.','<li>Обсуждаем состав каждой партии</li><li>Согласуем очередность и стоимость рейсов</li>','Обсудить график доставки')])
+main_delivery += delivery_schedule()
 main_delivery += practical_panel('Что нужно сообщить для расчёта доставки','Эти детали помогают заранее подобрать вариант рейса и избежать сюрпризов на площадке.',[
     ('MapPin','Адрес и подъезд','Точка въезда, режим доступа, пропуск, ограничения по габаритам машины, если они есть.'),
     ('Boxes','Состав и объём груза','Перечень материалов, количество, особые требования к перевозке.'),
     ('CalendarDays','Условия приёмки','Желаемая дата, контакт ответственного, место и порядок разгрузки.')],'Уточнить стоимость',cls='practical-contrast')
-main_delivery += delivery_schedule() + delivery_receipt()
+main_delivery += delivery_receipt()
 main_delivery += faq([('Входит ли разгрузка в стоимость?','Порядок разгрузки и необходимость техники согласуем отдельно до рейса. Не считайте услугу включённой, пока она не согласована.'),('Можно ли перенести дату?','Сообщите новую дату как можно раньше. Возможность переноса зависит от готовности заказа и транспорта.'),('Как принимать материалы?','При приёмке сверьте фактическое количество и состояние товара с согласованным перечнем. Если есть расхождения, сообщите поставщику.'),('Как узнать стоимость доставки?','Назовите адрес и объём. Стоимость рейса согласуем до отгрузки.')])+contact()
 
 main_about = inner_hero('about','ЮгПрофТорг — поставщик для строительных организаций','Комплектуем закупки подрядчиков и застройщиков материалами и оборудованием. Работаем по заявке и доставляем заказы собственным транспортом.','m5.webp','Иллюстрация склада строительных материалов','Связаться с нами')
@@ -376,8 +379,8 @@ for key,(url,title,desc,label) in pages.items():
         graph.append({'@type':'Service','name':title.split(' |')[0],'provider':{'@id':origin+'/#organization'},'url':canonical})
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
     robots='index,follow' if public_origin else 'noindex,nofollow'
-    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261222-6"><script type="application/ld+json">{schema}</script></head>'''
-    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js"></script></body></html>'
+    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261228-1"><script type="application/ld+json">{schema}</script></head>'''
+    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261228-1"></script></body></html>'
     path=dist/url.strip('/')
     path.mkdir(exist_ok=True,parents=True)
     (path/'index.html').write_text(html)

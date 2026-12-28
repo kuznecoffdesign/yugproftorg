@@ -11,41 +11,6 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-const selector = document.querySelector('.selector');
-if (selector) {
-  const controls = [...selector.querySelectorAll('.selector-button')];
-  const panels = [...selector.querySelectorAll('.selector-panel')];
-  selector.querySelector('.selector-controls').setAttribute('role','tablist');
-  function select(index, focus = false) {
-    controls.forEach((element, i) => {
-      element.setAttribute('role','tab');
-      element.setAttribute('aria-selected', String(i === index));
-      element.tabIndex = i === index ? 0 : -1;
-      panels[i].setAttribute('role','tabpanel');
-      panels[i].hidden = i !== index;
-    });
-    if (focus) controls[index].focus();
-  }
-  controls.forEach((element, i) => {
-    element.addEventListener('click', () => select(i));
-    element.addEventListener('keydown', event => {
-      const next = {ArrowDown:(i+1)%controls.length,ArrowRight:(i+1)%controls.length,ArrowUp:(i+controls.length-1)%controls.length,ArrowLeft:(i+controls.length-1)%controls.length,Home:0,End:controls.length-1}[event.key];
-      if (next !== undefined) {event.preventDefault();select(next,true);}
-    });
-  });
-  select(0);
-}
-function revealMaterial() {
-  const item = document.getElementById(location.hash.slice(1));
-  const group = item?.closest('.catalog-group');
-  if (group) {
-    group.open = true;
-    item.scrollIntoView({block:'start'});
-  }
-}
-window.addEventListener('hashchange', revealMaterial);
-revealMaterial();
-
 // Both the inline form and enquiry dialog prepare an email draft locally.
 function bindRequestForm(form) {
   const category = form.elements.category;
@@ -140,5 +105,29 @@ if (brandPause) {
     brandPause.setAttribute('aria-pressed', String(paused));
     brandPause.setAttribute('aria-label', paused ? 'Продолжить движение логотипов' : 'Приостановить движение логотипов');
     brandPause.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
+  });
+}
+
+// Reveal each visual unit once, without affecting users who prefer less motion.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const selector = '.hero .split>div, .section-head, .facts>div, .catalog-card, .catalog-detail-card, .catalog-bottom, .feature-layout>img, .feature-copy, .benefit-grid article, .market-heading, .market-numbers article, .market-bottom, .steps article, .condition-intro, .condition-item, .condition-photo, .faq-intro, .faq-card, .inline-intro, .inline-form, .inline-direct, .format-grid article, .practical-intro, .practical-row, .compare-card, .work-copy, .work-sheet, .set-grid article, .shipment-grid article, .receipt-flow article, .delivery-regions>div, .inner-hero>*, .scope-layout>*, .audience-list article, .first-order>div, .compact-cta';
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -14px 0px' });
+  const targets = [...document.querySelectorAll(selector)];
+  targets.forEach(el => {
+    if (el.closest('.reveal-item')) return;
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.classList.add('reveal-item');
+    observer.observe(el);
+  });
+  document.addEventListener('focusin', e => {
+    const target = e.target.closest('.reveal-item');
+    if (target) {target.classList.add('is-visible'); observer.unobserve(target);}
   });
 }
