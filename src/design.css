@@ -728,3 +728,14 @@ main .hero .hero-actions .sub{margin:0}
 @media(max-width:1050px){.market-proof{grid-template-columns:1fr}.market-solution{gap:12px}.market-solution .cta{width:auto}.market-evidence .market-numbers strong{font-size:clamp(54px,8vw,90px)}.market-evidence .market-numbers strong small{display:inline-block}}
 @media(max-width:650px){.market-heading{grid-template-columns:1fr;gap:14px}.market-evidence .market-numbers{grid-template-columns:1fr}.market-kicker{margin-bottom:12px}.market-evidence .market-numbers h3{margin-top:12px}.market-solution .cta{width:100%}}
 @media(prefers-reduced-motion:reduce){.icon-tile,.catalog-card-action,.catalog-card-action .ico,.audience-list article,.receipt-symbol,.count-plus,.count-value{transition:none!important;animation:none!important}.icon-tile,.audience-list article,.receipt-symbol,.catalog-card-action .ico{transform:none!important}}
+
+/* Final visual QA: align equal-card actions and remove legacy dark audience override. */
+.catalog-card-copy{flex:1}
+.audience-list article:nth-child(2){background:#f4f4f1;color:var(--ink);border-color:#e6e5e0}
+.audience-list article:nth-child(2) .icon-tile>.ico{color:inherit}
+@media(hover:hover) and (pointer:fine){.audience-list article:nth-child(2):hover{background:#fffaf6;border-color:#e6baa8}}
+@media(min-width:1051px){
+  .market-evidence .market-numbers strong{font-size:clamp(58px,6.1vw,104px)}
+  .market-evidence .market-numbers article{justify-content:center}
+}
+.market-counting .count-plus{transition:none}
