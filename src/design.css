@@ -739,3 +739,102 @@ main .hero .hero-actions .sub{margin:0}
   .market-evidence .market-numbers article{justify-content:center}
 }
 .market-counting .count-plus{transition:none}
+
+/* 29 Dec: compact assortment, positive comparison, precise quick calculation. */
+.compare-2{background:#edf4ee;border:1.5px solid #78a582;color:#242625}
+.compare-2 .compare-task{border-color:#d0dfd1}
+.compare-2 .compare-mark{background:#dcebdd;color:#28633b}
+.compare-2 h3{color:#245e35}
+.compare-card h3{min-height:0;margin-bottom:26px}
+.compare-task,.compare-2 .compare-task{padding:clamp(16px,1.8vw,25px) 0}
+.compare-card{grid-template-rows:auto repeat(4,1fr)}
+@media(max-width:650px){.compare-card{grid-template-rows:auto}.compare-card h3{margin-bottom:14px}}
+
+/* Every direction is readable before interacting; specs are supplementary. */
+.catalog-mosaic,.compact-catalog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+.catalog-mosaic .catalog-card,.catalog-mosaic .catalog-card:nth-child(-n+2),.catalog-mosaic .catalog-card:last-child,
+.compact-catalog-card{display:flex;flex-direction:column;grid-column:auto;min-width:0;background:#f2f2ef;border:1px solid #e0e1dc;border-radius:14px;overflow:hidden}
+.catalog-mosaic .catalog-card-photo,.compact-catalog-image{min-height:0;height:clamp(100px,10vw,145px);overflow:hidden;flex:none}
+.catalog-mosaic .catalog-card-photo img,.catalog-mosaic .catalog-card:nth-child(-n+2) img,.catalog-mosaic .catalog-card:last-child img,.compact-catalog-image img{width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover}
+.catalog-mosaic .catalog-card-copy,.compact-catalog-copy{display:flex;flex:1;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:clamp(13px,1.4vw,20px);gap:10px;min-width:0}
+.catalog-mosaic .catalog-card h3,.compact-catalog-copy h3{font-size:clamp(17px,1.6vw,23px);line-height:1.16;min-height:2.32em;letter-spacing:-.03em}
+.catalog-mosaic .catalog-card ul,.compact-catalog-copy ul{display:grid;gap:6px;list-style:none;padding:0;margin:0 0 8px;font-size:clamp(12.5px,1.05vw,15px);line-height:1.35;color:#4d504c;width:100%}
+.compact-catalog-copy li{position:relative;padding-left:13px;scroll-margin-top:30px}
+.compact-catalog-copy li::before{content:'';position:absolute;left:1px;top:.55em;width:5px;height:5px;background:#c43a12;border-radius:50%}
+.compact-catalog-copy li:target{color:#1d1e1e;font-weight:700;background:#e4ebdf;padding-block:4px;border-radius:4px}
+.catalog-mosaic .catalog-card-action,.compact-catalog-copy .catalog-card-action{width:100%;font-size:clamp(12px,1.05vw,14px);padding:9px 12px;min-height:44px}
+.compact-catalog-copy .catalog-card-action{margin-top:auto}
+.compact-catalog-copy .catalog-card-action:hover,.compact-catalog-copy .catalog-card-action:focus-visible{background:#242625;color:#fff;border-color:#242625}
+.compact-catalog-copy .catalog-card-action:hover .ico{transform:translateX(3px)}
+.catalog-spec{margin-top:auto;width:100%;border-top:1px solid #dcddd8;padding-top:9px;color:#565854}
+.catalog-spec summary{display:flex;justify-content:space-between;align-items:center;gap:5px;cursor:pointer;font-size:12px;font-weight:700;line-height:1.3}
+.catalog-spec summary::-webkit-details-marker{display:none}
+.catalog-spec summary .ico{width:16px;height:16px;flex:none;transition:transform .2s}
+.catalog-spec[open] summary .ico{transform:rotate(180deg)}
+.compact-product{margin-top:11px;border-top:1px solid #dedfda;padding-top:10px}
+.compact-product strong{font-size:13px;color:#242625;line-height:1.3;display:block}
+.compact-product p{margin-top:4px;font-size:12px;line-height:1.45}
+.compact-catalog-card:focus-within{border-color:#a6a8a2}
+@media(min-width:1051px){.catalog-mosaic .catalog-card-copy,.compact-catalog-copy{min-height:220px}}
+@media(max-width:1050px){.catalog-mosaic,.compact-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.catalog-mosaic,.compact-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.catalog-mosaic .catalog-card-photo,.compact-catalog-image{height:94px}.catalog-mosaic .catalog-card-copy,.compact-catalog-copy{padding:12px;gap:8px}.catalog-mosaic .catalog-card h3,.compact-catalog-copy h3{font-size:17px;min-height:0}.catalog-mosaic .catalog-card ul,.compact-catalog-copy ul{font-size:13px}.catalog-mosaic .catalog-card:last-child,.compact-catalog-card:last-child{grid-column:span 2;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.catalog-mosaic .catalog-card:last-child .catalog-card-photo,.compact-catalog-card:last-child .compact-catalog-image{height:100%;min-height:170px}.catalog-mosaic .catalog-card-action,.compact-catalog-copy .catalog-card-action{min-height:42px;padding:8px;font-size:12px}.catalog-spec summary{font-size:11px}}
+@media(max-width:350px){.catalog-mosaic,.compact-catalog{grid-template-columns:1fr}.catalog-mosaic .catalog-card:last-child,.compact-catalog-card:last-child{display:flex;grid-column:auto}.catalog-mosaic .catalog-card:last-child .catalog-card-photo,.compact-catalog-card:last-child .compact-catalog-image{height:100px;min-height:0}}
+
+/* Quick estimate: no fabricated catalogue prices. */
+.quick-calc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch;gap:24px;padding:clamp(22px,3.8vw,54px);border-radius:20px;background:#eaeae9;scroll-margin-top:25px}
+.calc-intro{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:4px 0}
+.calc-intro h2{max-width:18ch}
+.calc-intro p{margin-top:16px;max-width:42ch}
+.calc-art{flex:1;display:grid;place-items:center;align-self:stretch;min-height:140px;margin-top:12px}
+.calc-art img{width:100%;max-height:300px;object-fit:contain}
+.calc-form{display:grid;gap:14px;background:#fff;border:1px solid #dfdfdb;border-radius:15px;padding:clamp(20px,2.7vw,35px);min-width:0}
+.calc-form label{display:grid;gap:6px;font-size:14px;color:#242625;font-weight:700;min-width:0}
+.calc-form :is(input,select){width:100%;min-width:0;height:48px;padding:10px 12px;font:inherit;font-weight:400;background:#f5f5f2;color:#242625;border:1px solid #dedfda;border-radius:8px}
+.calc-form :is(input,select):focus{outline:2px solid #bf4a1f;outline-offset:1px}
+.calc-quantity{display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,.46fr);gap:12px}
+.calc-price-detail{border-top:1px solid #e5e5e0;padding-top:12px}
+.calc-price-detail summary{font-size:13px;color:#50524e;font-weight:700;cursor:pointer}
+.calc-price-detail[open] label{margin-top:10px}
+.calc-result{background:#eef3ec;border:1px solid #d5e0d2;border-radius:12px;padding:16px}
+.calc-result span{display:block;color:#4d6550;font-size:12px;line-height:1.4;font-weight:700}
+.calc-result output{display:block;color:#245e35;font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.2;margin:5px 0 8px;letter-spacing:-.04em;overflow-wrap:anywhere}
+.calc-result small{display:block;font-size:12px;line-height:1.45;color:#566458}
+.calc-submit{border:0;width:100%;background:#242625}
+.calc-submit .ico{color:white;transition:transform .2s}
+.calc-submit:hover .ico{transform:translateX(4px)}
+@media(max-width:850px){.quick-calc{grid-template-columns:1fr;gap:20px}.calc-intro h2{max-width:24ch}.calc-art{display:none}}
+@media(max-width:600px){.calc-form{padding:16px;gap:12px}.quick-calc{padding:18px}.calc-quantity{gap:9px}.calc-form label{font-size:13px}}
+
+/* Evidence and service response: same baseline, explicit connection. */
+.market-evidence .market-numbers article{justify-content:flex-start;display:grid;grid-template-rows:2.7em 1.08em auto 1fr;grid-template-rows:2.7em auto auto 1fr;align-content:start;gap:0}
+.market-evidence .market-kicker{height:2.7em;margin:0;font-size:13px;line-height:1.35}
+.market-evidence .market-numbers strong{height:1.16em;line-height:1.04;display:block;margin:10px 0 0;font-size:clamp(48px,5.7vw,92px);white-space:nowrap;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.market-evidence .market-numbers h3{margin:8px 0;font-size:clamp(18px,1.6vw,24px);min-height:2.4em;line-height:1.2;display:flex;align-items:flex-start}
+.market-evidence .market-numbers p{font-size:15px;line-height:1.55;align-self:start;margin:0}
+.market-evidence .count-value[data-count="20"]{min-width:2ch;text-align:right}
+.metric-counting .count-plus{opacity:0;transform:translateY(10px);transition:none}
+.market-range{display:inline-block}
+.range-enter{animation:market-range-in .72s cubic-bezier(.2,.7,.2,1) both}
+@keyframes market-range-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.market-solution{background:#edf4ee;border-color:#d0e0d0;gap:16px;padding:clamp(20px,2.8vw,36px)}
+.market-solution-label{color:#28633b}
+.market-solution h3{font-size:clamp(26px,2.6vw,39px);max-width:21ch;line-height:1.12}
+.market-answer{width:100%;display:flex;align-items:flex-start;gap:11px;padding-top:13px;border-top:1px solid #d2e0d2}
+.market-answer-icon{display:grid;place-items:center;background:#dcebdd;color:#28633b;width:39px;height:39px;border-radius:10px;flex:none}
+.market-answer-icon .ico{width:21px;height:21px}
+.market-answer strong{display:block;font-size:16px;font-weight:700;line-height:1.3;margin-bottom:4px}
+.market-evidence .market-answer p{font-size:14px;color:#4c5d4e;line-height:1.5}
+.market-solution .cta{background:#28633b;color:#fff}
+.market-solution .cta:hover{background:#1d492b}
+@media(min-width:1051px){.market-proof{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media(max-width:650px){.market-evidence .market-numbers article{grid-template-rows:auto auto auto auto}.market-evidence .market-kicker{height:auto}.market-evidence .market-numbers h3{min-height:0}.market-evidence .market-numbers strong{font-size:65px;margin-top:12px}.market-solution h3{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.range-enter{animation:none}.count-plus{transition:none!important}}
+
+/* Larger cutout and consistent top edges in the editorial panels. */
+@media(min-width:851px){
+  .feature-layout.reverse{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(22px,2.5vw,36px)}
+  .feature-layout.reverse>img.feature-cutout{width:112%;max-width:none;max-height:630px;margin-left:-4%;object-fit:contain;align-self:center}
+  .condition-editorial{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:start;gap:24px}
+  .condition-intro{align-self:start;padding:0}
+  .condition-photo{width:100%;max-height:350px;align-self:center;object-fit:contain}
+}

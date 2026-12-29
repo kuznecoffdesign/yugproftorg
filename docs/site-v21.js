@@ -132,30 +132,93 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   });
 }
 
-// One-shot count-up when the evidence cards enter view. Static final values
-// remain in the HTML for accessibility, no-JS and reduced-motion readers.
+// Keep the range intact; only the 20+ metric counts up. Both start
+// independently when their own card is visible, and reduced motion stays static.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const block = document.querySelector('.market-numbers');
-  if (block) {
-    const values = [...block.querySelectorAll('[data-count]')];
+  const count = document.querySelector('[data-count="20"]');
+  const range = document.querySelector('.market-range');
+  if (count) {
+    const numberCard = count.closest('article');
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       observer.disconnect();
-      block.classList.add('market-counting');
+      numberCard.classList.add('metric-counting');
+      count.textContent = '0';
       const started = performance.now();
       const duration = 1250;
       function frame(now) {
         const progress = Math.min(1, (now - started) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        values.forEach(el => {el.textContent = String(Math.floor(Number(el.dataset.count) * eased));});
+        const eased = 1 - Math.pow(1 - progress, 2);
+        count.textContent = String(Math.floor(20 * eased));
         if (progress < 1) requestAnimationFrame(frame);
-        else {
-          values.forEach(el => {el.textContent = el.dataset.count;});
-          block.classList.remove('market-counting');
-        }
+        else { count.textContent = '20'; numberCard.classList.remove('metric-counting'); }
       }
       requestAnimationFrame(frame);
     }, {threshold:.28});
-    observer.observe(block);
+    observer.observe(numberCard);
   }
+  if (range) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      range.classList.add('range-enter');
+    }, {threshold:.28});
+    observer.observe(range.closest('article'));
+  }
+}
+
+// A quote request calculator: never assumes a supplier price. The optional
+// visitor-entered unit rate calculates the material subtotal only.
+const calc = document.getElementById('quick-calc-form');
+if (calc) {
+  const f = calc.elements;
+  const total = document.getElementById('calc-total');
+  const note = document.getElementById('calc-note');
+  const rub = new Intl.NumberFormat('ru-RU', {style:'currency',currency:'RUB',maximumFractionDigits:2});
+  const getSubtotal = () => {
+    const quantity = f.quantity.valueAsNumber, price = f.price.valueAsNumber;
+    if (!f.quantity.validity.valid || !f.price.validity.valid || !Number.isFinite(quantity) || !Number.isFinite(price) || quantity <= 0 || price <= 0) return null;
+    return quantity * price;
+  };
+  const update = () => {
+    const sum = getSubtotal();
+    total.textContent = sum === null ? 'По запросу' : rub.format(sum);
+    note.textContent = sum === null ? 'Цена зависит от марки, объёма и наличия. Доставка рассчитывается отдельно.' : 'По введённой вами цене, без доставки. Не является предложением поставщика.';
+  };
+  calc.addEventListener('input',update);
+  calc.querySelector('.calc-price-detail').addEventListener('toggle',event => {
+    if (!event.target.open) { f.price.value=''; update(); }
+  });
+  document.querySelectorAll('[data-calc-material]').forEach(link => link.addEventListener('click', () => {
+    f.material.value = link.dataset.calcMaterial;
+    update();
+  }));
+  calc.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!calc.reportValidity()) return;
+    const sum = getSubtotal();
+    const lines = [
+      'Материал: '+f.material.value.trim(),
+      'Количество: '+f.quantity.value+' '+f.unit.value,
+      'Город доставки: '+f.city.value.trim()
+    ];
+    if (sum !== null) lines.push('Ориентир цены пользователя: '+rub.format(f.price.valueAsNumber)+' / '+f.unit.value,'Сумма материалов по введённой цене: '+rub.format(sum)+' (без доставки)');
+    const form = requestDialog && typeof requestDialog.showModal === 'function' ? document.getElementById('request-form') : document.getElementById('inline-request-form');
+    if (!form) return;
+    form.elements.category.value = 'Быстрый расчёт закупки';
+    form.elements.comment.value = lines.join('\n');
+    form.elements.personal_consent.checked = false;
+    form.querySelector('[data-form-feedback]').hidden = true;
+    if (requestDialog && typeof requestDialog.showModal === 'function') {
+      requestDialog.showModal();
+      form.elements.name.focus({preventScroll:true});
+    } else {
+      form.scrollIntoView({block:'start'});
+      form.elements.name.focus();
+    }
+  });
+  if (requestDialog) requestDialog.addEventListener('close', () => {
+    if (document.getElementById('request-form').elements.category.value === 'Быстрый расчёт закупки') calc.querySelector('.calc-submit').focus({preventScroll:true});
+  });
+  update();
 }

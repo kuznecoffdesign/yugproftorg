@@ -222,15 +222,15 @@ def format_cards(title, entries):
 
 def market_evidence():
     return band(f"""<div class="market-evidence">
-    <div class="market-heading"><h2>Снабжение забирает время даже у крупных компаний</h2><p>Когда закупки идут параллельно, нужно искать поставщиков, сверять предложения и согласовывать поставки. Часть этой работы можно передать ЮгПрофТорг.</p></div>
+    <div class="market-heading"><h2>Снабжение забирает время даже у крупных компаний</h2><p>Поиск поставщиков, согласования и координация поставок отнимают ресурс отдела закупок. ЮгПрофТорг берёт эти задачи на себя в пределах согласованной заявки.</p></div>
     <div class="market-proof">
       <div class="market-numbers">
       <article><span class="market-kicker">Нагрузка на закупщика</span><strong aria-label="Более 20"><span class="count-value" data-count="20" aria-hidden="true">20</span><span class="count-plus" aria-hidden="true">+</span></strong><h3>Процедур в месяц</h3><p>На одного специалиста в половине строительных компаний из исследования.</p></article>
-      <article><span class="market-kicker">Сроки закрытия заявок</span><strong aria-label="От 2 до 3 недель"><span class="count-value" data-count="2" aria-hidden="true">2</span><span aria-hidden="true">–</span><span class="count-value" data-count="3" aria-hidden="true">3</span><small aria-hidden="true"> недели</small></strong><h3>У 40% участников</h3><p>Столько времени занимает закрытие заявок в их строительных компаниях.</p></article>
+      <article><span class="market-kicker">Сроки закрытия заявок</span><strong aria-label="От 2 до 3"><span class="market-range" aria-hidden="true">2–3</span></strong><h3>Недели на заявку</h3><p>Такой срок закрытия заявок отметили 40% опрошенных строительных компаний.</p></article>
       </div>
-      <article class="market-solution"><span class="market-solution-label">{icon("Check")} Что меняет ЮгПрофТорг</span><h3><span>1</span> поставщик<br>на разные материалы</h3><p>Вместо отдельных запросов поставщикам — один список, который мы берём в работу.</p><ul><li>{icon("Check")} Подбираем позиции и уточняем замены</li><li>{icon("Check")} Согласуем общую закупку</li><li>{icon("Check")} Организуем доставку на объект</li></ul>{request_button('Отправить смету','','cta')}</article>
+      <article class="market-solution"><span class="market-solution-label">{icon("Check")} Что меняет ЮгПрофТорг</span><h3>Один поставщик вместо нескольких запросов</h3><div class="market-answer"><span class="market-answer-icon">{icon("ClipboardList")}</span><div><strong>Меньше отдельных расчётов</strong><p>Объединяем разные материалы в одной спецификации и проверяем позиции за вас.</p></div></div><div class="market-answer"><span class="market-answer-icon">{icon("Truck")}</span><div><strong>Меньше координации</strong><p>Согласуем состав, замены и график в одном контакте, организуем доставку.</p></div></div>{request_button('Отправить смету','','cta')}</article>
     </div>
-    <p class="market-source">Источник отраслевых данных: <a href="https://www.b2b-center.ru/news/?id=508&amp;lang=eng" target="_blank" rel="noopener noreferrer">B2B-Center, 24.06.2025</a>. Исследование 750 средних и крупных предприятий России разных отраслей (выручка от 7 млрд ₽). Цифры не являются показателями или обещанием сроков ЮгПрофТорг.</p></div>""",'market-band')
+    <p class="market-source">Источник отраслевых данных: <a href="https://www.b2b-center.ru/news/?id=508&amp;lang=eng" target="_blank" rel="noopener noreferrer">B2B-Center, 24.06.2025</a>. Исследование 750 средних и крупных предприятий России разных отраслей (выручка от 7 млрд ₽). Это показатели отраслевой выборки, не обещание сроков ЮгПрофТорг.</p></div>""",'market-band')
 
 def brands():
     brands=[('krenvia','KRENVIA','mix'),('formkrov','FORMKROV','roof'),('voltrix','VOLTАRIX','bolt'),('hydroviks','HYDROVIKS','pipe'),('fixterra','FIXTERRA','fix'),('mixorda','MIXORDA','tile')]
@@ -260,12 +260,18 @@ def supply_example():
     return band(f'<div class="work-example bundle-example"><div class="work-copy"><h2>Разные материалы — одна заявка</h2><p>Не нужно отправлять отдельный запрос на каждый вид работ. Объедините всё, что требуется объекту, в одном списке или приложите готовую смету.</p>{request_button("Рассчитать свой перечень","Комплексная закупка","cta orange")}</div><div class="bundle-visual"><div class="bundle-inputs">{tiles}</div><div class="bundle-connector" aria-hidden="true"><span></span><i></i></div><div class="bundle-output">{icon("ClipboardList")}<div><strong>Одна заявка на расчёт</strong><span>Проверим наличие, согласуем состав, стоимость и поставку.</span></div></div></div></div>','example-band')
 
 def material_sets():
-    sets=[
-        ('g0.webp','Отделка помещений','Штукатурка и шпаклёвка, плитка, плиточный клей, стеновые покрытия.','Что уточнить: основание, формат плитки, назначение помещения.'),
-        ('g2.webp','Инженерные работы','Электрика, слаботочные системы, сантехника, крепёж.','Что уточнить: проектные характеристики, диаметры, сечения и совместимость.'),
-        ('roof-window.webp','Кровля и остекление','Кровельные покрытия, оконные блоки, доборные элементы и крепёж.','Что уточнить: размеры, профиль, цвет, комплектация по проекту.'),
-    ]
-    return band(headline('Соберите материалы сразу на нужный вид работ','Примеры сочетаний из нашего ассортимента: фактический состав подбирается по спецификации.')+'<div class="set-grid">'+''.join(f'<article>{photo(file,title)}<div><h3>{title}</h3><p>{items}</p><p class="set-detail">{details}</p>{request_button("Рассчитать комплект",title,"text-link")}</div></article>' for file,title,items,details in sets)+'</div>')
+    suggestions = ''.join(f'<option value="{escape(title,quote=True)}"></option>' for _,title,_ in [item for _,_,items in groups for item in items])
+    return band(f"""<div class="quick-calc" id="quick-calc">
+      <div class="calc-intro"><h2>Быстрый расчёт закупки</h2><p>Укажите материал, объём и город. Если знаете цену за единицу, сразу оцените бюджет на материалы. Стоимость и доставку уточним по заявке.</p><div class="calc-art">{photo('hero-materials.png','Предметная иллюстрация материалов')}</div></div>
+      <form class="calc-form" id="quick-calc-form">
+        <label class="calc-material">Что нужно<input name="material" list="calc-materials" required maxlength="200" placeholder="Например, плиточный клей"><datalist id="calc-materials">{suggestions}</datalist></label>
+        <div class="calc-quantity"><label>Количество<input name="quantity" type="number" min="0.001" max="100000000" step="any" inputmode="decimal" required placeholder="500"></label><label>Единица<select name="unit"><option value="кг">кг</option><option value="т">т</option><option value="шт.">шт.</option><option value="м²">м²</option><option value="м">м</option><option value="м³">м³</option><option value="уп.">уп.</option><option value="компл.">компл.</option></select></label></div>
+        <label>Город доставки<input name="city" required maxlength="120" placeholder="Например, Ростов-на-Дону"></label>
+        <details class="calc-price-detail"><summary>Знаю ориентир цены за единицу</summary><label>Цена за единицу, ₽<input name="price" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" placeholder="Необязательно"></label></details>
+        <div class="calc-result"><div><span>Ориентировочная стоимость материалов</span><output id="calc-total" aria-live="polite">По запросу</output><small id="calc-note">Цена зависит от марки, объёма и наличия. Доставка рассчитывается отдельно.</small></div></div>
+        <button type="submit" class="cta calc-submit">Получить расчёт {icon("ArrowRight")}</button>
+      </form>
+    </div>""",'calc-band')
 
 def delivery_schedule():
     return band(headline('Поставка по этапам, а не весь объём сразу','Пример очередности для объекта. Конкретный состав партий и даты зависят от вашего графика работ.')+"""<div class="shipment-grid"><article>"""+photo('roof-window.webp','Материалы для кровли и остекления')+"""<div><h3>Закрытие контура</h3><p>Кровля и окна к готовности зоны монтажа.</p></div></article><article>"""+photo('g2.webp','Инженерные материалы')+"""<div><h3>Инженерные работы</h3><p>Электрика и сантехника по готовности помещений.</p></div></article><article>"""+photo('g0.webp','Отделочные материалы')+"""<div><h3>Чистовая отделка</h3><p>Смеси, плитка и покрытия под начало отделочных работ.</p></div></article></div><div class="shipment-action"><p>Передайте желаемые даты по этапам — обсудим возможность и стоимость каждой партии.</p>"""+request_button('Запланировать поставку','Поэтапная доставка','cta orange')+"""</div>""")
@@ -297,13 +303,15 @@ main_supply += split_feature('Вы контролируете состав за�
     ('ListChecks','Согласуем отклонения','Если требуется замена, показываем вариант и согласуем его с вами до закупки.'),
     ('Truck','Организуем поставку','Комплектуем заказ и согласуем рейсы с ответственным за приёмку.')],'/materials/','Посмотреть ассортимент',reverse=True)
 main_supply += faq([('Можно передать только часть закупок?','Да, отправьте перечень нужных материалов. Необязательно передавать снабжение всего объекта.'),('Что делать, если смета меняется?','Передайте актуализированный перечень. Уточним изменения, доступность и стоимость до согласования следующей партии.'),('Можно ли использовать конкретные марки из проекта?','Да. Укажите производителя, артикул и характеристики. Возможность поставки проверим по заявке.'),('Какие условия оплаты?','Оплату, документы и прочие условия сделки согласуем в предложении до заказа.'),('Как согласовать несколько поставок?','Укажите приоритетные материалы и желаемые даты. Обсудим состав каждой партии и рейс.')])+contact()
-# All product groups are visible, with compact images and individual anchor links.
+# All twelve product directions remain visible; supporting specs can be expanded.
 catalog = ''
 for i,(title,file,items) in enumerate(groups):
-    catalog += f'<article class="catalog-detail-card" id="group-{i}"><div class="catalog-detail-image">{photo(file,title)}</div><div class="catalog-detail-copy"><h2>{title}</h2>{product_list(items,True)}{request_button("Запросить расчёт",title,"text-link")}</div></article>'
+    visible_items = ''.join(f'<li id="{anchor}">{name}</li>' for anchor,name,_ in items)
+    details = ''.join(f'<div class="compact-product"><strong>{name}</strong><p>{examples}. {catalog_details[anchor]}</p></div>' for anchor,name,examples in items)
+    catalog += f'<article class="compact-catalog-card" id="group-{i}"><div class="compact-catalog-image">{photo(file,title)}</div><div class="compact-catalog-copy"><h3>{title}</h3><ul>{visible_items}</ul><details class="catalog-spec"><summary>Примеры и параметры {icon("ChevronDown")}</summary>{details}</details><a class="catalog-card-action" href="#quick-calc" data-calc-material="{escape(items[0][1] if len(items)==1 else title,quote=True)}">Рассчитать {icon("ArrowRight")}</a></div></article>'
 
 main_materials = inner_hero('materials','Строительные материалы и оборудование','От отделки и инженерных систем до инструмента и крепежа. Поставляем материалы по спецификации, проверяем нужные марки и подбираем варианты под требования проекта.','hero-materials.png','Предметная иллюстрация ассортимента стройматериалов и оборудования','Запросить расчёт')
-main_materials += band(headline('Ассортимент','12 товарных направлений. Укажите нужные позиции, артикулы и количество — проверим возможность поставки.')+'<div class="catalog-list" id="materials">'+catalog+'</div>', 'catalog-band')
+main_materials += band(headline('Ассортимент','12 товарных направлений. Укажите нужные позиции, артикулы и количество — проверим возможность поставки.')+'<div class="compact-catalog" id="materials">'+catalog+'</div>', 'catalog-band')
 main_materials += material_sets() + brands()
 main_materials += split_feature('Нужна точная марка или допустим аналог?','При подборе важно сохранить требования проекта, а не только найти товар с похожим названием.','supply-dispatch.webp','Иллюстрация комплектации заказа',[
     ('FileSearch','Товар по артикулу','Проверяем возможность поставки конкретной марки и модели.'),
@@ -402,8 +410,8 @@ for key,(url,title,desc,label) in pages.items():
         graph.append({'@type':'Service','name':title.split(' |')[0],'provider':{'@id':origin+'/#organization'},'url':canonical})
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
     robots='index,follow' if public_origin else 'noindex,nofollow'
-    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-2"><script type="application/ld+json">{schema}</script></head>'''
-    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-2"></script></body></html>'
+    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-3"><script type="application/ld+json">{schema}</script></head>'''
+    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-3"></script></body></html>'
     path=dist/url.strip('/')
     path.mkdir(exist_ok=True,parents=True)
     (path/'index.html').write_text(html)
