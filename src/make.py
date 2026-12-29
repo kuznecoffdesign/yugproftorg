@@ -83,8 +83,13 @@ def band(content, cls=''):
 def headline(title, text=''):
     return f'<div class="section-head"><h2>{title}</h2>{f"<p>{text}</p>" if text else ""}</div>'
 
+def breadcrumb(label, parent=None):
+    sep = '<span class="crumb-separator" aria-hidden="true"></span>'
+    middle = f'<a href="/materials/">Материалы</a>{sep}' if parent else ''
+    return f'<nav class="wrap crumb" aria-label="Хлебные крошки"><a href="/">Главная</a>{sep}{middle}<span aria-current="page">{escape(label)}</span></nav>'
+
 def inner_hero(key, title, lead, file, alt, action='Обсудить поставку'):
-    crumb = f'<div class="wrap crumb"><a href="/">Главная</a> / {pages[key][3]}</div>'
+    crumb = breadcrumb(pages[key][3])
     hero_img = f'<img class="hero-cutout" src="/{file}" alt="{escape(alt)}" fetchpriority="high" decoding="async" width="1100" height="733">'
     action_html = (f'<div class="contact-hero-actions"><a class="cta" href="tel:{phone}">{icon("Phone")} 8 (929) 819-22-22</a><a class="sub" href="mailto:{email}">{icon("Mail")} {email}</a>{request_button("Отправить заявку","","contact-hero-request")}</div>' if key == 'contact' else button(action))
     return crumb + band(f'<div class="inner-hero"><div class="inner-copy"><h1>{title}</h1><p>{lead}</p>{action_html}</div><div class="inner-visual">{hero_img}</div></div>', 'inner-band')
@@ -330,7 +335,16 @@ def first_order():
     return band(headline('Начните с одной закупки','Чтобы оценить, подходит ли ЮгПрофТорг вашему объекту, не нужно сразу передавать все снабжение.')+"""<div class="first-order"><div><h3>Что можно проверить при первом обращении</h3><ul><li>Можем ли закрыть ваш список или отдельный раздел.</li><li>Как устроен подбор и согласование изменений.</li><li>Как предложенная цена и сроки соотносятся с вашими условиями.</li><li>Какие документы и условия расчёта доступны для вашей организации.</li></ul></div><div><h3>Отправьте текущую заявку</h3><p>Начните с реальной потребности объекта. Это позволит сравнить предложение без абстрактных обещаний.</p>"""+request_button('Отправить список','','cta orange')+"""</div></div>""",'soft-band')
 
 def quote_evidence():
-    example = """<div class="quote-sample"><div class="quote-sample-top"><div><strong>Спецификация на поставку</strong><small>Условный пример структуры КП</small></div><span class="quote-tag">Образец</span></div><div class="quote-table" role="table" aria-label="Пример позиций коммерческого предложения"><div class="quote-table-row quote-table-head" role="row"><span role="columnheader">Позиция</span><span role="columnheader">Объём</span><span role="columnheader">Уточняем</span></div><div class="quote-table-row" role="row"><strong role="cell">Плиточный клей</strong><span role="cell">500 кг</span><span role="cell">Марку</span></div><div class="quote-table-row" role="row"><strong role="cell">Кабель</strong><span role="cell">250 м</span><span role="cell">Сечение</span></div><div class="quote-table-row" role="row"><strong role="cell">Смесители</strong><span role="cell">30 шт.</span><span role="cell">Модель</span></div></div><div class="quote-sample-totals"><div><span>Материалы</span><strong>После проверки</strong></div><div><span>Доставка и даты партий</span><strong>По адресу</strong></div><div><span>Итог, оплата и документы</span><strong>В предложении</strong></div></div><p class="quote-example-note">Иллюстрация формата, не выданное КП и не данные реального заказа.</p></div>"""
+    example = f"""<div class="quote-compare">
+        <h3>Сравним предложения по одной базе</h3>
+        <div class="quote-metric"><div>{icon_tile("Boxes")}<strong>Материалы</strong></div><span>+</span><div>{icon_tile("Truck")}<strong>Доставка</strong></div></div>
+        <div class="quote-total"><span>Итог закупки на объект</span>{icon("Check")}</div>
+        <div class="quote-checks">
+          <div>{icon("Check")}<div><strong>Одинаковые единицы</strong><p>Например, на 500 кг нужны 20 мешков по 25 кг или 25 мешков по 20 кг. Сравниваем цену всего объёма.</p></div></div>
+          <div>{icon("Check")}<div><strong>Одинаковая комплектность</strong><p>Проверяем, входят ли нужные комплектующие и согласованы ли замены.</p></div></div>
+          <div>{icon("Check")}<div><strong>Одинаковые условия отгрузки</strong><p>Учитываем адрес, партии и сроки, чтобы сравнить стоимость с доставкой.</p></div></div>
+        </div>
+    </div>"""
     return band(f"""<div class="quote-evidence"><div class="quote-copy"><h2>Уже есть предложение от поставщика?</h2><p>Пришлите свою смету или перечень позиций на альтернативный расчёт. Сравните состав заказа, стоимость с доставкой, варианты замен и условия поставки.</p><div class="quote-links"><a href="/zayavka.xlsx" class="quote-file">{icon_tile("FileSpreadsheet")}<span><strong>Бланк заявки</strong><small>Excel · заполните свой список</small></span>{icon("Download")}</a><a href="/yugproftorg.pdf" class="quote-file">{icon_tile("FileText")}<span><strong>Презентация компании</strong><small>PDF · направления поставки</small></span>{icon("ArrowRight")}</a></div>{request_button("Запросить альтернативный расчёт","Альтернативный расчёт","cta orange")}<p class="quote-low-risk">Можно начать с одной партии или отдельного раздела сметы.</p></div><div class="quote-sheet">{example}</div></div>""", 'quote-band')
 
 def home_contact():
@@ -372,10 +386,15 @@ main_materials += split_feature('Нужна точная марка или до�
     ('FileSearch','Товар по артикулу','Проверяем возможность поставки конкретной марки и модели.'),
     ('ListChecks','Подбор по характеристикам','Если марка не указана, потребуется назначение, размер или другие параметры из проекта.'),
     ('Boxes','Комплектующие и расходники','Учитываем позиции, указанные в спецификации; недостающие детали уточняем при подборе.')],'/snabzhenie/','Как работает комплексное снабжение',dark=True)
-main_materials += practical_panel('Как получить точный расчёт материалов','Если у вас уже есть смета, просто приложите её. Для короткого списка достаточно этих данных.',[
-    ('FileText','Наименование и параметры','Марка, артикул или требования проекта: например, формат плитки, тип кабеля, мощность оборудования.'),
-    ('Boxes','Количество и единицы измерения','Штуки, метры, упаковки, килограммы или другие единицы из ведомости.'),
-    ('CalendarDays','Куда и когда доставить','Адрес объекта и желаемая дата; отдельно укажите, если нужны разные партии.')],'Приложить спецификацию')
+main_materials += band(f"""<div class="calculation-guide">
+    {headline("Что указать для точного расчёта","Если есть готовая смета — приложите её, заполнять список вручную не нужно.")}
+    <div class="calculation-guide-grid">
+        <article>{icon_tile("FileText")}<h3>Наименование и параметры</h3><p>Марка, артикул или требования проекта: формат плитки, тип кабеля, мощность оборудования.</p></article>
+        <article>{icon_tile("Boxes")}<h3>Количество и единицы</h3><p>Штуки, метры, упаковки, килограммы или другие единицы из ведомости.</p></article>
+        <article>{icon_tile("CalendarDays")}<h3>Куда и когда доставить</h3><p>Адрес объекта и желаемая дата; отдельно укажите, если нужны разные партии.</p></article>
+    </div>
+    <div class="calculation-guide-action"><p>Отправьте ведомость — уточним детали и подготовим расчёт.</p>{request_button("Приложить спецификацию","Расчёт готовой сметы","cta")}</div>
+    </div>""", "calculation-guide-band")
 main_materials += faq([('Что делать, если нужной позиции нет в списке?','Пришлите марку или описание. Проверим возможность поставки — перечень на странице не является полным складским каталогом.'),('Есть ли фиксированный прайс-лист?','Цена зависит от конкретных позиций, количества и условий. Сравнивайте предложения с учётом цены за одинаковую единицу, комплектности и доставки до объекта.'),('Можно ли заказать продукцию разных производителей?','Да, пришлите общий список. Проверим доступность каждой марки и согласуем состав.'),('Обязательно ли иметь артикулы?','Нет. Пришлите характеристики, проектную спецификацию или понятное описание. Недостающие параметры уточним.'),('Можно ли заказать только одну товарную группу?','Да, не требуется комплектовать весь объект. Возможность поставки и условия уточним по вашему объёму.')])+contact()
 
 main_delivery = inner_hero('delivery','Доставка строительных материалов на объект','Доставляем заказ собственным грузовым транспортом. Согласуем состав рейса, стоимость и условия приёмки до отгрузки.','hero-delivery.png','Иллюстрация грузового транспорта с комплектом материалов','Уточнить доставку')
@@ -404,7 +423,7 @@ main_contact = inner_hero('contact','Контакты ЮгПрофТорг','О�
 
 def legal_page(key, content):
     draft_note = '' if legal_approved else '<p class="legal-draft"><strong>Проект для закрытого предпросмотра.</strong> Реквизиты оператора и фактические условия обработки должны быть подтверждены до публичного запуска. Документ пока не утверждён.</p>'
-    return '<div class="wrap crumb"><a href="/">Главная</a> / '+pages[key][3]+'</div>'+band(f'<article class="legal-document"><h1>{pages[key][3]}</h1><p class="legal-date">Редакция от {legal_version}</p>{draft_note}{content}</article>','legal-band')
+    return breadcrumb(pages[key][3])+band(f'<article class="legal-document"><h1>{pages[key][3]}</h1><p class="legal-date">Редакция от {legal_version}</p>{draft_note}{content}</article>','legal-band')
 
 privacy_content = f'''<h2>1. Общие положения</h2>
 <p>Политика описывает обработку персональных данных посетителей сайта ЮгПрофТорг, обращающихся за расчётом, консультацией или поставкой материалов, с учётом Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
@@ -440,7 +459,7 @@ consent_content = f'''<h2>1. Кому и для чего даётся согла
 <p>Сведения о порядке обработки и правах заявителя приведены отдельно в <a href="/privacy/">политике обработки персональных данных</a>.</p>'''
 
 def category_landing(key, data):
-    crumb = f'<div class="wrap crumb"><a href="/">Главная</a> / <a href="/materials/">Материалы</a> / {data["name"]}</div>'
+    crumb = breadcrumb(data["name"], "materials")
     hero = band(f'<div class="category-hero"><div class="category-hero-copy"><h1>{data["h1"]}</h1><p>{data["lead"]}</p><p class="category-region">{icon("MapPin")} Ростов-на-Дону, ЛНР и ДНР</p>{request_button("Запросить расчёт",data["task"],"cta")}</div><div class="category-hero-photo"><img src="/{data["image"]}" alt="Иллюстрация: {data["name"]}" fetchpriority="high" decoding="async"></div></div>','inner-band')
     details = ''.join(f'<article>{icon_tile("FileSearch")}<h3>{title}</h3><p>{desc}</p></article>' for title,desc in data['items'])
     content = band(headline('Что указать в ведомости','Проверяем возможность поставки по конкретным требованиям. Это не складской прайс-лист.')+f'<div class="category-detail-grid">{details}</div>')
@@ -475,8 +494,8 @@ for key,(url,title,desc,label) in pages.items():
         graph.append({'@type':'Service','name':title.split(' |')[0],'provider':{'@id':origin+'/#organization'},'url':canonical})
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
     robots=('noindex,follow' if key in legal_keys else 'index,follow') if public_origin else 'noindex,nofollow'
-    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-9"><script type="application/ld+json">{schema}</script></head>'''
-    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-9"></script></body></html>'
+    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-10"><script type="application/ld+json">{schema}</script></head>'''
+    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-10"></script></body></html>'
     path=dist/url.strip('/')
     path.mkdir(exist_ok=True,parents=True)
     (path/'index.html').write_text(html)
