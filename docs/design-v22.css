@@ -964,3 +964,28 @@ main .hero .hero-actions .sub{margin:0}
 @media(max-width:850px){.page-home .hero h1{font-size:clamp(34px,6vw,48px)}.quote-evidence{grid-template-columns:1fr;gap:27px}.home-picker .picker-form{min-height:0}.home-picker .picker-outcome{margin-top:4px}.quote-band{padding-block:36px}}
 @media(max-width:650px){.page-home .hero h1{font-size:clamp(32px,8.5vw,47px)}.picker-task>span{min-height:142px;padding:12px}.picker-task strong{font-size:14px}.picker-task small{font-size:12px}.picker-task>span>.ico{top:10px;right:10px}.home-picker .picker-progress{font-size:11px;gap:5px}.home-picker .picker-progress b{width:21px;height:21px}.home-contact{grid-template-columns:1fr;gap:15px}.home-contact-art img{max-height:220px}.home-contact-mail{align-items:flex-start;flex-direction:column}.page-home .feature-band,.page-home .faq-band,.page-home .market-band,.page-home .calc-band{padding-block:30px}.page-home .catalog-mosaic .catalog-card,.page-home .catalog-mosaic .catalog-card-copy{min-height:205px}}
 @media(prefers-reduced-motion:reduce){.picker-task>span,.quote-file{transition:none}}
+
+/* Schedule is a single editorial group, not a series of arrow-linked cards. */
+.shipment-plan{background:#eaeae9;border-radius:20px;padding:clamp(22px,3.8vw,52px)}
+.shipment-plan .section-head{margin-bottom:27px}
+.shipment-plan .section-head h2{max-width:22ch}
+.shipment-plan .shipment-grid{gap:14px}
+.shipment-plan .shipment-grid article{display:flex;flex-direction:column;overflow:hidden;border:1px solid #dfe1dc;border-radius:13px;background:#fff;min-width:0}
+.shipment-plan .shipment-grid article:not(:last-child):after{content:none;display:none}
+.shipment-plan .shipment-grid img{width:100%;height:auto;min-height:0;aspect-ratio:1.75;object-fit:cover;border-radius:0}
+.shipment-plan .shipment-grid article>div{padding:21px;display:grid;align-content:start;gap:10px;flex:1}
+.shipment-label{display:flex;align-items:center;gap:12px}
+.shipment-label span{display:inline-flex;font-size:12px;font-weight:700;color:#9e371a;background:#f7ece7;padding:5px 9px;border-radius:6px;white-space:nowrap;line-height:1.4}
+.shipment-label div{height:2px;flex:1;background:#e4e3df;border-radius:6px}
+.shipment-plan .shipment-grid h3{margin:0;font-size:clamp(20px,1.9vw,28px)}
+.shipment-plan .shipment-grid p{font-size:15px;line-height:1.45}
+.shipment-plan .shipment-action{display:flex;flex-direction:row;background:transparent;padding:22px 0 0;margin-top:20px;border-top:1px solid #d4d5d0;border-radius:0;align-items:center}
+.shipment-action>div{display:flex;align-items:center;gap:14px;min-width:0}
+.shipment-action>div>.icon-tile{background:white;flex:none}
+.shipment-action p strong,.shipment-action p span{display:block}
+.shipment-action p strong{font-size:17px;color:#242625;line-height:1.25}
+.shipment-action p span{margin-top:5px;font-size:14px;line-height:1.45}
+.shipment-plan .shipment-action .cta{flex:none}
+@media(min-width:651px) and (max-width:900px){.shipment-plan .shipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shipment-plan .shipment-grid article>div{padding:13px}.shipment-plan .shipment-grid h3{font-size:19px}.shipment-plan .shipment-grid p{font-size:13px}}
+@media(max-width:650px){.shipment-plan{padding:18px;border-radius:16px}.shipment-plan .shipment-grid{grid-template-columns:1fr;gap:10px}.shipment-plan .shipment-grid article{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.shipment-plan .shipment-grid article>div{padding:13px;gap:8px}.shipment-plan .shipment-grid img{width:100%;height:100%;min-height:155px;aspect-ratio:auto;object-fit:cover}.shipment-plan .shipment-grid h3{font-size:18px}.shipment-plan .shipment-grid p{font-size:13px}.shipment-plan .shipment-action{flex-direction:column;align-items:stretch;gap:15px}.shipment-action>div>.icon-tile{width:42px;height:42px}.shipment-action p strong{font-size:15px}.shipment-action p span{font-size:13px}.shipment-plan .shipment-action .cta{width:100%;padding:13px}}
+@media(max-width:360px){.shipment-plan .shipment-grid article{display:flex}.shipment-plan .shipment-grid img{height:115px;min-height:0;aspect-ratio:auto}.shipment-plan .shipment-grid article>div{padding:14px}}
