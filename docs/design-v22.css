@@ -989,3 +989,12 @@ main .hero .hero-actions .sub{margin:0}
 @media(min-width:651px) and (max-width:900px){.shipment-plan .shipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shipment-plan .shipment-grid article>div{padding:13px}.shipment-plan .shipment-grid h3{font-size:19px}.shipment-plan .shipment-grid p{font-size:13px}}
 @media(max-width:650px){.shipment-plan{padding:18px;border-radius:16px}.shipment-plan .shipment-grid{grid-template-columns:1fr;gap:10px}.shipment-plan .shipment-grid article{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.shipment-plan .shipment-grid article>div{padding:13px;gap:8px}.shipment-plan .shipment-grid img{width:100%;height:100%;min-height:155px;aspect-ratio:auto;object-fit:cover}.shipment-plan .shipment-grid h3{font-size:18px}.shipment-plan .shipment-grid p{font-size:13px}.shipment-plan .shipment-action{flex-direction:column;align-items:stretch;gap:15px}.shipment-action>div>.icon-tile{width:42px;height:42px}.shipment-action p strong{font-size:15px}.shipment-action p span{font-size:13px}.shipment-plan .shipment-action .cta{width:100%;padding:13px}}
 @media(max-width:360px){.shipment-plan .shipment-grid article{display:flex}.shipment-plan .shipment-grid img{height:115px;min-height:0;aspect-ratio:auto}.shipment-plan .shipment-grid article>div{padding:14px}}
+
+/* Small mobile viewport: keep native choice controls clipped to their labels. */
+.picker-form :is(.picker-task,.picker-choice) input{width:1px;height:1px;padding:0;border:0;margin:0;inset:0 auto auto 0;clip-path:inset(50%);overflow:hidden}
+@media(max-width:360px){
+  .delivery-regions,.delivery-regions>div:nth-child(2){grid-template-columns:minmax(0,1fr)}
+  .delivery-regions>div:nth-child(2)>div:first-child{grid-column:auto}
+  .delivery-regions>div{min-width:0}
+  .header-contact .contact-popover{width:min(235px,calc(100vw - 40px));right:0}
+}
