@@ -260,16 +260,30 @@ def supply_example():
     return band(f'<div class="work-example bundle-example"><div class="work-copy"><h2>Разные материалы — одна заявка</h2><p>Не нужно отправлять отдельный запрос на каждый вид работ. Объедините всё, что требуется объекту, в одном списке или приложите готовую смету.</p>{request_button("Рассчитать свой перечень","Комплексная закупка","cta orange")}</div><div class="bundle-visual"><div class="bundle-inputs">{tiles}</div><div class="bundle-connector" aria-hidden="true"><span></span><i></i></div><div class="bundle-output">{icon("ClipboardList")}<div><strong>Одна заявка на расчёт</strong><span>Проверим наличие, согласуем состав, стоимость и поставку.</span></div></div></div></div>','example-band')
 
 def material_sets():
-    suggestions = ''.join(f'<option value="{escape(title,quote=True)}"></option>' for _,title,_ in [item for _,_,items in groups for item in items])
-    return band(f"""<div class="quick-calc" id="quick-calc">
-      <div class="calc-intro"><h2>Быстрый расчёт закупки</h2><p>Укажите материал, объём и город. Если знаете цену за единицу, сразу оцените бюджет на материалы. Стоимость и доставку уточним по заявке.</p><div class="calc-art">{photo('hero-materials.png','Предметная иллюстрация материалов')}</div></div>
-      <form class="calc-form" id="quick-calc-form">
-        <label class="calc-material">Что нужно<input name="material" list="calc-materials" required maxlength="200" placeholder="Например, плиточный клей"><datalist id="calc-materials">{suggestions}</datalist></label>
-        <div class="calc-quantity"><label>Количество<input name="quantity" type="number" min="0.001" max="100000000" step="any" inputmode="decimal" required placeholder="500"></label><label>Единица<select name="unit"><option value="кг">кг</option><option value="т">т</option><option value="шт.">шт.</option><option value="м²">м²</option><option value="м">м</option><option value="м³">м³</option><option value="уп.">уп.</option><option value="компл.">компл.</option></select></label></div>
-        <label>Город доставки<input name="city" required maxlength="120" placeholder="Например, Ростов-на-Дону"></label>
-        <details class="calc-price-detail"><summary>Знаю ориентир цены за единицу</summary><label>Цена за единицу, ₽<input name="price" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" placeholder="Необязательно"></label></details>
-        <div class="calc-result"><div><span>Ориентировочная стоимость материалов</span><output id="calc-total" aria-live="polite">По запросу</output><small id="calc-note">Цена зависит от марки, объёма и наличия. Доставка рассчитывается отдельно.</small></div></div>
-        <button type="submit" class="cta calc-submit">Получить расчёт {icon("ArrowRight")}</button>
+    choices = ''.join(f'<label class="picker-choice"><input type="checkbox" name="direction" value="{escape(title,quote=True)}"><span>{photo(file,"")}<strong>{title}</strong>{icon("Check")}</span></label>' for title,file,_ in groups)
+    return band(f"""<div class="quick-calc picker" id="quick-calc">
+      <div class="calc-intro"><h2>Подберём материалы под вашу задачу</h2><p>Выберите нужные направления, укажите, что требуется объекту. Проверим позиции и подготовим предложение с учётом доставки.</p><div class="calc-art">{photo('hero-materials.png','Предметная иллюстрация материалов')}</div><div class="picker-outcome">{icon_tile("ClipboardList")}<div><strong>Что будет в расчёте</strong><small>Позиции, количество, цены и условия доставки</small></div></div></div>
+      <form class="calc-form request-form picker-form" id="quick-calc-form">
+        <input type="hidden" name="category" value="Подбор материалов"><input type="hidden" name="comment">
+        <div class="picker-progress" aria-label="Шаги подбора"><span data-progress="1" aria-current="step"><b>1</b> Материалы</span><i></i><span data-progress="2"><b>2</b> Доставка и контакт</span></div>
+        <div data-picker-step="1" class="picker-step">
+          <h3 tabindex="-1">Что нужно поставить?</h3><p class="picker-hint">Можно выбрать несколько направлений</p>
+          <div class="picker-options">{choices}</div>
+          <label class="picker-details">Позиции и количество <span class="optional">необязательно</span><textarea name="materials_text" rows="2" maxlength="900" placeholder="Например, плиточный клей — 500 кг, плитка — 80 м²"></textarea></label>
+          <button type="button" class="cta picker-next">Далее {icon("ArrowRight")}</button>
+        </div>
+        <div data-picker-step="2" class="picker-step" hidden>
+          <h3 tabindex="-1">Куда доставить материалы?</h3>
+          <div class="picker-summary" id="picker-summary" aria-live="polite"></div>
+          <label>Город или адрес объекта<input name="city" required maxlength="120" placeholder="Например, Ростов-на-Дону"></label>
+          <div class="request-fields"><label>Имя<input name="name" autocomplete="name" required maxlength="100" placeholder="Как к вам обращаться"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+7 (___) ___-__-__"></label></div>
+          <label class="file-label">{icon("Paperclip")}<span><strong>Прикрепить смету</strong><small>PDF, Excel, Word — необязательно</small></span><input type="file" name="estimate" accept=".pdf,.xlsx,.xls,.doc,.docx,.csv,.txt,.jpg,.jpeg,.png" aria-label="Выбрать смету"></label><p class="file-name" data-file-name aria-live="polite" hidden></p>
+          <div class="consent-row"><input id="picker-consent" type="checkbox" name="personal_consent" value="yes" required><label for="picker-consent">Я даю <a href="/consent/" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a>.</label></div>
+          <div class="picker-actions"><button type="button" class="picker-back">Назад</button><button type="submit" class="cta calc-submit">Получить предложение {icon("ArrowRight")}</button></div>
+          <p class="form-feedback" data-form-feedback role="status" hidden></p>
+        </div>
+        <p class="picker-error" role="status" hidden></p>
+        <noscript>Для подбора включите JavaScript или свяжитесь с нами по телефону.</noscript>
       </form>
     </div>""",'calc-band')
 
@@ -308,7 +322,7 @@ catalog = ''
 for i,(title,file,items) in enumerate(groups):
     visible_items = ''.join(f'<li id="{anchor}">{name}</li>' for anchor,name,_ in items)
     details = ''.join(f'<div class="compact-product"><strong>{name}</strong><p>{examples}. {catalog_details[anchor]}</p></div>' for anchor,name,examples in items)
-    catalog += f'<article class="compact-catalog-card" id="group-{i}"><div class="compact-catalog-image">{photo(file,title)}</div><div class="compact-catalog-copy"><h3>{title}</h3><ul>{visible_items}</ul><details class="catalog-spec"><summary>Примеры и параметры {icon("ChevronDown")}</summary>{details}</details><a class="catalog-card-action" href="#quick-calc" data-calc-material="{escape(items[0][1] if len(items)==1 else title,quote=True)}">Рассчитать {icon("ArrowRight")}</a></div></article>'
+    catalog += f'<article class="compact-catalog-card" id="group-{i}"><div class="compact-catalog-image">{photo(file,title)}</div><div class="compact-catalog-copy"><h3>{title}</h3><ul>{visible_items}</ul><details class="catalog-spec"><summary>Примеры и параметры {icon("ChevronDown")}</summary>{details}</details><a class="catalog-card-action" href="#quick-calc" data-calc-material="{escape(title,quote=True)}">Рассчитать {icon("ArrowRight")}</a></div></article>'
 
 main_materials = inner_hero('materials','Строительные материалы и оборудование','От отделки и инженерных систем до инструмента и крепежа. Поставляем материалы по спецификации, проверяем нужные марки и подбираем варианты под требования проекта.','hero-materials.png','Предметная иллюстрация ассортимента стройматериалов и оборудования','Запросить расчёт')
 main_materials += band(headline('Ассортимент','12 товарных направлений. Укажите нужные позиции, артикулы и количество — проверим возможность поставки.')+'<div class="compact-catalog" id="materials">'+catalog+'</div>', 'catalog-band')
@@ -410,8 +424,8 @@ for key,(url,title,desc,label) in pages.items():
         graph.append({'@type':'Service','name':title.split(' |')[0],'provider':{'@id':origin+'/#organization'},'url':canonical})
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
     robots='index,follow' if public_origin else 'noindex,nofollow'
-    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-3"><script type="application/ld+json">{schema}</script></head>'''
-    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-3"></script></body></html>'
+    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-4"><script type="application/ld+json">{schema}</script></head>'''
+    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-4"></script></body></html>'
     path=dist/url.strip('/')
     path.mkdir(exist_ok=True,parents=True)
     (path/'index.html').write_text(html)

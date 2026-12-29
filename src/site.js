@@ -167,58 +167,45 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }
 }
 
-// A quote request calculator: never assumes a supplier price. The optional
-// visitor-entered unit rate calculates the material subtotal only.
+// Two-step task picker. No catalogue prices are assumed.
 const calc = document.getElementById('quick-calc-form');
 if (calc) {
   const f = calc.elements;
-  const total = document.getElementById('calc-total');
-  const note = document.getElementById('calc-note');
-  const rub = new Intl.NumberFormat('ru-RU', {style:'currency',currency:'RUB',maximumFractionDigits:2});
-  const getSubtotal = () => {
-    const quantity = f.quantity.valueAsNumber, price = f.price.valueAsNumber;
-    if (!f.quantity.validity.valid || !f.price.validity.valid || !Number.isFinite(quantity) || !Number.isFinite(price) || quantity <= 0 || price <= 0) return null;
-    return quantity * price;
+  const steps = [...calc.querySelectorAll('[data-picker-step]')];
+  const options = [...calc.querySelectorAll('[name="direction"]')];
+  const error = calc.querySelector('.picker-error');
+  const summary = calc.querySelector('#picker-summary');
+  const selected = () => options.filter(el => el.checked).map(el => el.value);
+  const showStep = (step, focus = true) => {
+    steps.forEach(el => {el.hidden = Number(el.dataset.pickerStep) !== step;});
+    calc.querySelectorAll('[data-progress]').forEach(el => {
+      if (Number(el.dataset.progress) === step) el.setAttribute('aria-current','step');
+      else el.removeAttribute('aria-current');
+    });
+    error.hidden = true;
+    if (step === 2) summary.textContent = selected().join(' · ') || 'Материалы по вашему списку';
+    if (focus) steps[step-1].querySelector('h3').focus({preventScroll:true});
   };
-  const update = () => {
-    const sum = getSubtotal();
-    total.textContent = sum === null ? 'По запросу' : rub.format(sum);
-    note.textContent = sum === null ? 'Цена зависит от марки, объёма и наличия. Доставка рассчитывается отдельно.' : 'По введённой вами цене, без доставки. Не является предложением поставщика.';
-  };
-  calc.addEventListener('input',update);
-  calc.querySelector('.calc-price-detail').addEventListener('toggle',event => {
-    if (!event.target.open) { f.price.value=''; update(); }
-  });
-  document.querySelectorAll('[data-calc-material]').forEach(link => link.addEventListener('click', () => {
-    f.material.value = link.dataset.calcMaterial;
-    update();
-  }));
-  calc.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!calc.reportValidity()) return;
-    const sum = getSubtotal();
-    const lines = [
-      'Материал: '+f.material.value.trim(),
-      'Количество: '+f.quantity.value+' '+f.unit.value,
-      'Город доставки: '+f.city.value.trim()
-    ];
-    if (sum !== null) lines.push('Ориентир цены пользователя: '+rub.format(f.price.valueAsNumber)+' / '+f.unit.value,'Сумма материалов по введённой цене: '+rub.format(sum)+' (без доставки)');
-    const form = requestDialog && typeof requestDialog.showModal === 'function' ? document.getElementById('request-form') : document.getElementById('inline-request-form');
-    if (!form) return;
-    form.elements.category.value = 'Быстрый расчёт закупки';
-    form.elements.comment.value = lines.join('\n');
-    form.elements.personal_consent.checked = false;
-    form.querySelector('[data-form-feedback]').hidden = true;
-    if (requestDialog && typeof requestDialog.showModal === 'function') {
-      requestDialog.showModal();
-      form.elements.name.focus({preventScroll:true});
-    } else {
-      form.scrollIntoView({block:'start'});
-      form.elements.name.focus();
+  calc.querySelector('.picker-next').addEventListener('click', () => {
+    if (!selected().length && !f.materials_text.value.trim()) {
+      error.textContent = 'Выберите направление или опишите материалы.';
+      error.hidden = false; options[0].focus(); return;
     }
+    showStep(2);
   });
-  if (requestDialog) requestDialog.addEventListener('close', () => {
-    if (document.getElementById('request-form').elements.category.value === 'Быстрый расчёт закупки') calc.querySelector('.calc-submit').focus({preventScroll:true});
-  });
-  update();
+  calc.querySelector('.picker-back').addEventListener('click',()=>showStep(1));
+  document.querySelectorAll('[data-calc-material]').forEach(link => link.addEventListener('click', () => {
+    const option = options.find(el => el.value === link.dataset.calcMaterial);
+    if(option) option.checked = true;
+    showStep(1,false);
+  }));
+  calc.addEventListener('input', () => { error.hidden = true; });
+  // Capture before the existing request handler so the user's selected context is included.
+  calc.addEventListener('submit', event => {
+    if (steps[1].hidden) {event.preventDefault();event.stopImmediatePropagation();return;}
+    f.category.value = selected().join(', ') || 'Материалы по списку';
+    f.comment.value = ['Материалы: '+(f.materials_text.value.trim() || 'Уточнить по выбранным направлениям'),
+      'Город или адрес: '+f.city.value.trim()].join('\n');
+  }, true);
+  showStep(1,false);
 }
