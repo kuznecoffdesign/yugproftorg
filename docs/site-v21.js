@@ -181,11 +181,28 @@ if (calc) {
   let activeStep = 1;
   const selected = () => options.filter(el => el.checked).map(el => el.value);
   const task = () => taskOptions.find(el=>el.checked)?.value || '';
+  const taskFields = {
+    'Комплектация объекта': ['Объект или этап работ', 'Например, отделка двух корпусов'],
+    'Разовая закупка': ['Когда нужны материалы?', 'Например, к началу монтажа'],
+    'Поставка по этапам': ['Желаемые даты партий', 'Например, сначала кровля, затем отделка'],
+    'Расчёт готовой сметы': ['Что важно при расчёте?', 'Например, сохранить марки из проекта']
+  };
+  const detail = calc.querySelector('[data-task-detail]');
+  let previousTask = '';
+  function syncTaskField() {
+    if (!detail) return;
+    const value = task();
+    const spec = taskFields[value];
+    if (value !== previousTask) { f.task_detail.value = ''; previousTask = value; }
+    detail.hidden = !spec; f.task_detail.disabled = !spec;
+    if (spec) {detail.querySelector('[data-task-label]').textContent = spec[0];f.task_detail.placeholder=spec[1];}
+  }
   const showError = (text, control) => {
     error.textContent = text; error.hidden = false; control?.focus();
   };
   const showStep = (step, focus = true) => {
     activeStep = step;
+    syncTaskField();
     steps.forEach(el => {el.hidden = Number(el.dataset.pickerStep) !== step;});
     calc.querySelectorAll('[data-progress]').forEach(el => {
       if (Number(el.dataset.progress) === step) el.setAttribute('aria-current','step');
@@ -218,7 +235,8 @@ if (calc) {
     if (activeStep !== finalStep) {event.preventDefault();event.stopImmediatePropagation();return;}
     f.category.value = [task(),selected().join(', ') || 'Материалы по списку'].filter(Boolean).join(' — ');
     f.comment.value = ['Материалы: '+(f.materials_text.value.trim() || 'Уточнить по выбранным направлениям'),
-      'Город или адрес: '+f.city.value.trim()].join('\n');
+      (f.task_detail?.value.trim() ? taskFields[task()][0]+': '+f.task_detail.value.trim() : ''),
+      'Город или адрес: '+f.city.value.trim()].filter(Boolean).join('\n');
   }, true);
   showStep(1,false);
 }

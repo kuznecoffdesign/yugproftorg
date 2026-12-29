@@ -28,15 +28,24 @@ legal_version = '21.12.2026'
 
 pages = {
     'home': ('/', 'Поставка стройматериалов в Ростове-на-Дону | ЮгПрофТорг', 'Комплексное снабжение подрядчиков и застройщиков строительными материалами и оборудованием. Подбор по смете, комплектация, собственная доставка в Ростов-на-Дону, ЛНР и ДНР.', 'Главная'),
-    'supply': ('/snabzhenie/', 'Комплексное снабжение строительных объектов | ЮгПрофТорг', 'Комплектация объектов строительными материалами по спецификациям. Подбор, согласование аналогов, расчёт стоимости, организация поставок по графику.', 'Снабжение'),
+    'supply': ('/snabzhenie/', 'Комплектация и снабжение строительных объектов в Ростове-на-Дону | ЮгПрофТорг', 'Комплектация объектов строительными материалами по спецификациям. Подбор, согласование аналогов, расчёт стоимости, организация поставок по графику.', 'Снабжение'),
     'materials': ('/materials/', 'Строительные материалы и оборудование в Ростове | ЮгПрофТорг', 'Сухие смеси, плитка, кровля, окна, электрика, сантехника, генераторы, инструменты и крепёж. Поставка строительных материалов по заявке в Ростове-на-Дону.', 'Материалы'),
-    'delivery': ('/dostavka/', 'Доставка строительных материалов на объект | ЮгПрофТорг', 'Доставка стройматериалов собственным грузовым транспортом по Ростову-на-Дону, в ЛНР и ДНР. Стоимость рейса и график поставки по адресу объекта.', 'Доставка'),
+    'delivery': ('/dostavka/', 'Доставка стройматериалов на объект в Ростове-на-Дону | ЮгПрофТорг', 'Доставка стройматериалов собственным грузовым транспортом по Ростову-на-Дону, в ЛНР и ДНР. Стоимость рейса и график поставки по адресу объекта.', 'Доставка'),
     'about': ('/o-kompanii/', 'О компании ЮгПрофТорг — поставщик строительных материалов', 'ЮгПрофТорг — комплексное снабжение строительных объектов. Работаем с подрядчиками и застройщиками, комплектуем заявки и организуем доставку.', 'О компании'),
     'contact': ('/kontakty/', 'Контакты ЮгПрофТорг | Расчёт поставки стройматериалов', 'Телефон и электронная почта ЮгПрофТорг в Ростове-на-Дону. Отправьте спецификацию или обсудите закупку и доставку материалов на объект.', 'Контакты'),
     'privacy': ('/privacy/', 'Политика обработки персональных данных | ЮгПрофТорг', 'Порядок обработки персональных данных при обращениях в ЮгПрофТорг, права пользователей и способы связи.', 'Политика обработки персональных данных'),
     'consent': ('/consent/', 'Согласие на обработку персональных данных | ЮгПрофТорг', 'Условия согласия на обработку персональных данных для расчёта поставки и ответа на заявку.', 'Согласие на обработку персональных данных'),
 }
 legal_keys = {'privacy', 'consent'}
+# Landing pages for commercially distinct directions, not a fictional SKU catalogue.
+category_pages = {
+    'plumbing': dict(url='/materials/santehnika/', name='Сантехника для объектов', h1='Поставка сантехники для строительных объектов', image='g3.webp', lead='Комплектуем заявки на сантехнические приборы, смесители и соединительные детали. Проверим марки и совместимость по вашей ведомости, согласуем стоимость и доставку.', items=[('Сантехнические приборы','Укажите тип прибора, модель, размеры и способ подключения.'),('Смесители','Уточните назначение, модель, тип установки и количество.'),('Соединительные детали','Передайте артикулы, диаметр, тип соединения и требования к совместимости.')], task='Сантехника и комплектующие', desc='Сантехника и комплектующие для подрядчиков в Ростове-на-Дону. Подбор по спецификации, проверка совместимости и расчёт поставки на объект.'),
+    'electrical': dict(url='/materials/elektrika/', name='Электрика для объектов', h1='Поставка электрики для строительных объектов', image='g2.webp', lead='Поставляем кабели, установочные изделия и комплектующие по проектной спецификации. Проверим требуемые позиции и согласуем комплект до заказа.', items=[('Кабельная продукция','Марка, число жил, сечение, длина и требования проекта.'),('Установочные изделия','Модель, способ монтажа, количество и требования к исполнению.'),('Комплектующие и слаботочные системы','Укажите тип системы, артикулы, параметры и состав комплектации.')], task='Электрика и оборудование', desc='Поставка электрики для строительных организаций в Ростове-на-Дону: кабели, установочные изделия и комплектующие. Расчёт по проектной спецификации.'),
+    'fasteners': dict(url='/materials/krepezh/', name='Крепёж для объектов', h1='Поставка крепежа и метизов для строительных объектов', image='drill.webp', lead='Подбираем крепёж по назначению, размерам и требованиям проекта. Можно передать общий список крепежа, инструмента и расходных материалов для расчёта одной поставки.', items=[('Саморезы','Укажите диаметр, длину, тип головки, материал и назначение.'),('Болты и гайки','Уточните размер резьбы, класс прочности, покрытие и количество.'),('Анкеры','Передайте тип основания, параметры крепления и требования проекта.')], task='Инструмент и крепёж', desc='Поставка крепежа и метизов для стройки в Ростове-на-Дону: саморезы, болты, гайки, анкеры. Подбор по характеристикам и расчёт по заявке.'),
+}
+for key,data in category_pages.items():
+    pages[key] = (data['url'], data['name']+' в Ростове-на-Дону | ЮгПрофТорг', data['desc'], data['name'])
+primary_keys = {'supply','materials','delivery','about','contact'}
 groups = [
     ('Отделочные материалы', 'g0.webp', [
         ('smesi', 'Сухие строительные смеси', 'Штукатурки, шпаклёвки, плиточные клеи'),
@@ -77,14 +86,15 @@ def headline(title, text=''):
 def inner_hero(key, title, lead, file, alt, action='Обсудить поставку'):
     crumb = f'<div class="wrap crumb"><a href="/">Главная</a> / {pages[key][3]}</div>'
     hero_img = f'<img class="hero-cutout" src="/{file}" alt="{escape(alt)}" fetchpriority="high" decoding="async" width="1100" height="733">'
-    return crumb + band(f'<div class="inner-hero"><div class="inner-copy"><h1>{title}</h1><p>{lead}</p>{button(action)}</div><div class="inner-visual">{hero_img}</div></div>', 'inner-band')
+    action_html = (f'<div class="contact-hero-actions"><a class="cta" href="tel:{phone}">{icon("Phone")} 8 (929) 819-22-22</a><a class="sub" href="mailto:{email}">{icon("Mail")} {email}</a>{request_button("Отправить заявку","","contact-hero-request")}</div>' if key == 'contact' else button(action))
+    return crumb + band(f'<div class="inner-hero"><div class="inner-copy"><h1>{title}</h1><p>{lead}</p>{action_html}</div><div class="inner-visual">{hero_img}</div></div>', 'inner-band')
 
 def request_button(text='Запросить расчёт', category='', cls='cta'):
     return f'<a class="{cls}" href="#request" data-request="{escape(category,quote=True)}" aria-haspopup="dialog">{text}</a>'
 
-def request_form(prefix):
+def request_form(prefix, category=''):
     return f'''<form class="request-form" id="{prefix}-form">
-    <input type="hidden" name="category" id="{prefix}-category">
+    <input type="hidden" name="category" id="{prefix}-category" value="{escape(category,quote=True)}">
     <div class="request-fields">
       <label>Имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться" required maxlength="100"></label>
       <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required maxlength="40"></label>
@@ -103,14 +113,13 @@ def direct_contacts(inline=False):
     return f'''<div class="direct-grid">
       <a href="tel:{phone}">{icon("Phone")}{phone_label}</a>
       <a href="mailto:{email}">{icon("Mail")}{mail_label}</a>
-      <button type="button" class="messenger-placeholder" disabled title="Ссылка появится позже">{icon("MessageCircleMore")}<span>WhatsApp</span></button>
-      <button type="button" class="messenger-placeholder" disabled title="Ссылка появится позже">{icon("MessageCircleMore")}<span>MAX</span></button>
+
     </div>'''
 
-def contact():
+def contact(category=''):
     return band(f'''<div class="inline-request" id="request">
     <div class="inline-intro"><h2>Рассчитаем поставку для вашего объекта</h2><p>Передайте список материалов или смету. Уточним наличие, стоимость и условия доставки.</p></div>
-    <div class="inline-form">{request_form('inline-request')}</div>
+    <div class="inline-form">{request_form('inline-request',category)}</div>
     <div class="inline-direct"><h3>Или свяжитесь напрямую</h3>{direct_contacts(True)}</div>
     </div>''','contact-band')
 
@@ -121,7 +130,7 @@ def request_dialog():
     <h2 id="request-title">Запросить расчёт</h2>
     <p class="dialog-intro">Оставьте контакт и коротко опишите, что нужно поставить.</p>
     {request_form('request')}
-    <div class="dialog-direct"><h3>Или свяжитесь напрямую</h3>{direct_contacts()}<p class="form-note">Мессенджеры скоро будут доступны.</p></div></div></dialog>'''
+    <div class="dialog-direct"><h3>Или свяжитесь напрямую</h3>{direct_contacts()}</div></div></dialog>'''
 
 def facts():
     cards = [
@@ -280,6 +289,7 @@ def material_sets(home=False):
         <div data-picker-step="{n}" class="picker-step"{step_hidden}>
           <h3 tabindex="-1">Что нужно поставить?</h3><p class="picker-hint">Можно выбрать несколько направлений</p>
           <div class="picker-options">{choices}</div>
+          <label class="picker-details" data-task-detail hidden><span data-task-label></span> <span class="optional">необязательно</span><input name="task_detail" maxlength="180" disabled></label>
           <label class="picker-details">Позиции и количество <span class="optional">необязательно</span><textarea name="materials_text" rows="2" maxlength="900" placeholder="Например, плиточный клей — 500 кг, плитка — 80 м²"></textarea></label>
           <div class="picker-actions materials-actions">{back}<button type="button" class="cta picker-next" data-next="materials">Далее {icon("ArrowRight")}</button></div>
         </div>
@@ -318,9 +328,8 @@ def first_order():
     return band(headline('Начните с одной закупки','Чтобы оценить, подходит ли ЮгПрофТорг вашему объекту, не нужно сразу передавать все снабжение.')+"""<div class="first-order"><div><h3>Что можно проверить при первом обращении</h3><ul><li>Можем ли закрыть ваш список или отдельный раздел.</li><li>Как устроен подбор и согласование изменений.</li><li>Как предложенная цена и сроки соотносятся с вашими условиями.</li><li>Какие документы и условия расчёта доступны для вашей организации.</li></ul></div><div><h3>Отправьте текущую заявку</h3><p>Начните с реальной потребности объекта. Это позволит сравнить предложение без абстрактных обещаний.</p>"""+request_button('Отправить список','','cta orange')+"""</div></div>""",'soft-band')
 
 def quote_evidence():
-    rows = [('FileSearch','Состав','Проверяем доступность нужных позиций. Если требуется замена, отдельно согласуем её.'),('FileText','Итоговая стоимость','Стоимость согласованного перечня материалов и доставки на объект.'),('CalendarDays','График и условия','Уточняем готовность заказа, даты рейсов, порядок оплаты и документы.')]
-    items = ''.join(f'<div class="quote-line">{icon_tile(sym)}<div><strong>{title}</strong><p>{copy}</p></div></div>' for sym,title,copy in rows)
-    return band(f"""<div class="quote-evidence"><div class="quote-copy"><h2>Сначала предложение. Потом решение о закупке.</h2><p>Сравните состав заказа, цену и условия до оплаты. Для первого обращения достаточно списка материалов или готовой сметы.</p><div class="quote-links"><a href="/zayavka.xlsx" class="quote-file">{icon_tile("FileSpreadsheet")}<span><strong>Бланк заявки</strong><small>Excel · заполните свой список</small></span>{icon("Download")}</a><a href="/yugproftorg.pdf" class="quote-file">{icon_tile("FileText")}<span><strong>Презентация компании</strong><small>PDF · направления поставки</small></span>{icon("ArrowRight")}</a></div></div><div class="quote-sheet"><div class="quote-sheet-head"><div class="quote-sheet-icon">{icon("ListChecks")}</div><div><h3>Что согласуем в предложении</h3><p>До оформления заказа</p></div></div>{items}{request_button("Получить предложение","Расчёт по смете","cta")}</div></div>""", 'quote-band')
+    example = """<div class="quote-sample"><div class="quote-sample-top"><div><strong>Спецификация на поставку</strong><small>Условный пример структуры КП</small></div><span class="quote-tag">Образец</span></div><div class="quote-table" role="table" aria-label="Пример позиций коммерческого предложения"><div class="quote-table-row quote-table-head" role="row"><span role="columnheader">Позиция</span><span role="columnheader">Объём</span><span role="columnheader">Уточняем</span></div><div class="quote-table-row" role="row"><strong role="cell">Плиточный клей</strong><span role="cell">500 кг</span><span role="cell">Марку</span></div><div class="quote-table-row" role="row"><strong role="cell">Кабель</strong><span role="cell">250 м</span><span role="cell">Сечение</span></div><div class="quote-table-row" role="row"><strong role="cell">Смесители</strong><span role="cell">30 шт.</span><span role="cell">Модель</span></div></div><div class="quote-sample-totals"><div><span>Материалы</span><strong>После проверки</strong></div><div><span>Доставка и даты партий</span><strong>По адресу</strong></div><div><span>Итог, оплата и документы</span><strong>В предложении</strong></div></div><p class="quote-example-note">Иллюстрация формата, не выданное КП и не данные реального заказа.</p></div>"""
+    return band(f"""<div class="quote-evidence"><div class="quote-copy"><h2>Сверьте предложение до закупки</h2><p>Сравнивайте не только цену материалов. В согласованном предложении важны комплектность, замены, общая стоимость с доставкой, даты партий и документы.</p><div class="quote-links"><a href="/zayavka.xlsx" class="quote-file">{icon_tile("FileSpreadsheet")}<span><strong>Бланк заявки</strong><small>Excel · заполните свой список</small></span>{icon("Download")}</a><a href="/yugproftorg.pdf" class="quote-file">{icon_tile("FileText")}<span><strong>Презентация компании</strong><small>PDF · направления поставки</small></span>{icon("ArrowRight")}</a></div>{request_button("Получить предложение","Расчёт по смете","cta orange")}</div><div class="quote-sheet">{example}</div></div>""", 'quote-band')
 
 def home_contact():
     return band(f"""<div class="home-contact" id="request"><div class="home-contact-copy"><h2>Есть смета? Начнём с неё.</h2><p>Отправьте ваш список материалов или обсудите закупку по телефону. Необязательно передавать снабжение всего объекта.</p>{request_button('Отправить смету '+icon('Paperclip'),'Расчёт готовой сметы','cta orange')}<a class="home-phone" href="tel:{phone}">{icon("Phone")}<span>8 (929) 819-22-22</span></a></div><div class="home-contact-art">{photo('hero-contact.png','Предметная иллюстрация телефона и документации')}</div><div class="home-contact-mail"><a href="mailto:{email}">{icon("Mail")} {email}</a><a href="/kontakty/">Все контакты {icon("ArrowRight")}</a></div></div>""",'contact-band')
@@ -332,7 +341,7 @@ main_supply += decision_compare()
 main_supply += format_cards('Какой формат снабжения вам нужен?',[
     ('samples.webp','Материалы и спецификация','Разовая закупка','Когда нужен определённый объём материалов для объекта или этапа работ.','<li>Одна ведомость на расчёт</li><li>Согласование состава, цены и доставки</li><li>Поставка согласованной партии</li>','Рассчитать закупку'),
     ('m5.webp','Комплектация материалов','Поставки по этапам строительства','Когда закупки повторяются и материалы нужны к разным датам.','<li>Обсуждаем потребность по этапам</li><li>Согласуем состав и даты партий</li><li>Уточняем изменения по мере работ</li>','Обсудить график')])
-main_supply += supply_example()
+main_supply += quote_evidence()
 main_supply += practical_panel('Что вы получаете до закупки','Коммерческое предложение, по которому можно сверить заказ с вашей сметой и принять решение.',[
     ('ListChecks','Состав заказа','Наименования и количество доступных позиций. Если какой-то позиции нет, обсуждаем альтернативу отдельно.'),
     ('FileText','Цена материалов и доставка','Согласуем цену на комплект и стоимость рейса, чтобы можно было сравнить общую сумму закупки.'),
@@ -347,7 +356,12 @@ catalog = ''
 for i,(title,file,items) in enumerate(groups):
     visible_items = ''.join(f'<li id="{anchor}">{name}</li>' for anchor,name,_ in items)
     details = ''.join(f'<div class="compact-product"><strong>{name}</strong><p>{examples}. {catalog_details[anchor]}</p></div>' for anchor,name,examples in items)
-    catalog += f'<article class="compact-catalog-card" id="group-{i}"><div class="compact-catalog-image">{photo(file,title)}</div><div class="compact-catalog-copy"><h3>{title}</h3><ul>{visible_items}</ul><details class="catalog-spec"><summary>Примеры и параметры {icon("ChevronDown")}</summary>{details}</details><a class="catalog-card-action" href="#quick-calc" data-calc-material="{escape(title,quote=True)}">Рассчитать {icon("ArrowRight")}</a></div></article>'
+    detail = next((data for data in category_pages.values() if data['task'] == title), None)
+    if i == 2: detail = category_pages['electrical']
+    if i == 3: detail = category_pages['plumbing']
+    if i == 4: detail = category_pages['fasteners']
+    more = f'<a class="category-text-link" href="{detail["url"]}">{detail["name"]} {icon("ArrowRight")}</a>' if detail else ''
+    catalog += f'<article class="compact-catalog-card" id="group-{i}"><div class="compact-catalog-image">{photo(file,title)}</div><div class="compact-catalog-copy"><h3>{title}</h3><ul>{visible_items}</ul><details class="catalog-spec"><summary>Примеры и параметры {icon("ChevronDown")}</summary>{details}</details>{more}<a class="catalog-card-action" href="#quick-calc" data-calc-material="{escape(title,quote=True)}">Рассчитать {icon("ArrowRight")}</a></div></article>'
 
 main_materials = inner_hero('materials','Строительные материалы и оборудование','От отделки и инженерных систем до инструмента и крепежа. Поставляем материалы по спецификации, проверяем нужные марки и подбираем варианты под требования проекта.','hero-materials.png','Предметная иллюстрация ассортимента стройматериалов и оборудования','Запросить расчёт')
 main_materials += band(headline('Ассортимент','12 товарных направлений. Укажите нужные позиции, артикулы и количество — проверим возможность поставки.')+'<div class="compact-catalog" id="materials">'+catalog+'</div>', 'catalog-band')
@@ -422,39 +436,49 @@ consent_content = f'''<h2>1. Кому и для чего даётся согла
 <h2>5. Подтверждение</h2>
 <p>Я самостоятельно отмечаю отдельную галочку, подтверждая согласие. Отказ от согласия не мешает просматривать сайт, но не позволяет подготовить заявку через данную форму. До отправки письмо можно проверить или не отправлять.</p>
 <p>Сведения о порядке обработки и правах заявителя приведены отдельно в <a href="/privacy/">политике обработки персональных данных</a>.</p>'''
+
+def category_landing(key, data):
+    crumb = f'<div class="wrap crumb"><a href="/">Главная</a> / <a href="/materials/">Материалы</a> / {data["name"]}</div>'
+    hero = band(f'<div class="category-hero"><div class="category-hero-copy"><h1>{data["h1"]}</h1><p>{data["lead"]}</p><p class="category-region">{icon("MapPin")} Ростов-на-Дону, ЛНР и ДНР</p>{request_button("Запросить расчёт",data["task"],"cta")}</div><div class="category-hero-photo"><img src="/{data["image"]}" alt="Иллюстрация: {data["name"]}" fetchpriority="high" decoding="async"></div></div>','inner-band')
+    details = ''.join(f'<article>{icon_tile("FileSearch")}<h3>{title}</h3><p>{desc}</p></article>' for title,desc in data['items'])
+    content = band(headline('Что указать в ведомости','Проверяем возможность поставки по конкретным требованиям. Это не складской прайс-лист.')+f'<div class="category-detail-grid">{details}</div>')
+    related = ''.join(f'<a href="{v["url"]}">{v["name"]} {icon("ArrowRight")}</a>' for k,v in category_pages.items() if k != key)
+    content += band(f'<div class="category-next"><div><h2>Соберите поставку одним списком</h2><p>Укажите количество, адрес и нужную дату. Если есть смета, приложите её, а замену согласуйте отдельно.</p>{request_button("Отправить ведомость",data["task"],"cta orange")}</div><div class="category-related"><h3>Другие направления</h3>{related}<a href="/materials/">Все стройматериалы {icon("ArrowRight")}</a><a href="/dostavka/">Условия доставки {icon("ArrowRight")}</a><a href="/snabzhenie/">Комплексное снабжение {icon("ArrowRight")}</a></div></div>')
+    return crumb + hero + content + contact(data['task'])
+
 bodies = dict(home=main_home,supply=main_supply,materials=main_materials,delivery=main_delivery,about=main_about,contact=main_contact,privacy=legal_page('privacy',privacy_content),consent=legal_page('consent',consent_content))
+bodies.update({key:category_landing(key,data) for key,data in category_pages.items()})
 logo = (root/'logo.html').read_text()
 def header(key):
-    links = ''.join(f'<a href="{url}" {"aria-current=page" if key==name else ""}>{label}</a>' for name,(url,_,_,label) in pages.items() if name not in legal_keys and name!='home')
+    links = ''.join(f'<a href="{url}" {"aria-current=page" if key==name else ""}>{label}</a>' for name,(url,_,_,label) in pages.items() if name in primary_keys)
     return f'''<header><div class="wrap bar">{logo}<nav id="navigation">{links}</nav><div class="header-actions">
     <a class="header-phone" href="tel:{phone}" aria-label="Позвонить">{icon("Phone")}<span>Позвонить</span></a>
-    <details class="header-contact" id="header-contact"><summary class="header-mail" aria-label="Написать нам">{icon("Mail")}<span class="write-label">Написать</span>{icon("ChevronDown")}</summary>
-    <div class="contact-popover">
-      <a href="mailto:{email}">{icon("Mail")}<span>Электронная почта</span></a>
-      <button type="button" disabled title="Ссылка появится позже">{icon("MessageCircleMore")}<span>WhatsApp</span></button>
-      <button type="button" disabled title="Ссылка появится позже">{icon("MessageCircleMore")}<span>MAX</span></button>
-    </div></details></div><button id="menu" aria-label="Меню" aria-controls="navigation" aria-expanded="false">{icon("Menu")}</button></div></header>'''
+    <div class="header-contact"><a class="header-mail" href="mailto:{email}" aria-label="Написать на электронную почту">{icon("Mail")}<span class="write-label">Написать</span></a></div></div><button id="menu" aria-label="Меню" aria-controls="navigation" aria-expanded="false">{icon("Menu")}</button></div></header>'''
 def footer():
-    links = ''.join(f'<a href="{url}">{label}</a>' for name,(url,_,_,label) in pages.items() if name not in legal_keys and name!='home')
+    links = ''.join(f'<a href="{url}">{label}</a>' for name,(url,_,_,label) in pages.items() if name in primary_keys)
     return f'''<footer><div class="wrap footer-layout"><div>{logo}<p>Комплексное снабжение строительных объектов</p></div><nav aria-label="Разделы сайта">{links}</nav><div><a href="tel:{phone}">8 (929) 819-22-22</a><a href="mailto:{email}">{email}</a>
-    <div class="footer-social" aria-label="Мессенджеры"><button type="button" disabled title="Ссылка появится позже">{icon("MessageCircleMore")}WhatsApp</button><button type="button" disabled title="Ссылка появится позже">{icon("MessageCircleMore")}MAX</button></div></div></div><div class="wrap footer-bottom"><span>© 2026 ЮгПрофТорг</span><div class="footer-legal"><a href="/privacy/">Политика обработки персональных данных</a><a href="/consent/">Согласие на обработку персональных данных</a></div></div></footer>'''
+    </div></div><div class="wrap footer-bottom"><span>© 2026 ЮгПрофТорг</span><div class="footer-legal"><a href="/privacy/">Политика обработки персональных данных</a><a href="/consent/">Согласие на обработку персональных данных</a></div></div></footer>'''
 
 policy = "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'"
 for key,(url,title,desc,label) in pages.items():
     canonical = origin+url
     graph = [{'@type':'Organization','@id':origin+'/#organization','name':'ЮгПрофТорг','url':origin+'/','telephone':[phone,'+79034305999'],'email':email}]
+    graph.append({'@type':'WebPage','@id':canonical+'#webpage','url':canonical,'name':title,'description':desc,'inLanguage':'ru','publisher':{'@id':origin+'/#organization'}})
     if key!='home':
-        graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Главная','item':origin+'/'},{'@type':'ListItem','position':2,'name':label,'item':canonical}]})
-    if key in ['supply','delivery']:
+        crumbs=[{'@type':'ListItem','position':1,'name':'Главная','item':origin+'/'}]
+        if key in category_pages: crumbs.append({'@type':'ListItem','position':2,'name':'Материалы','item':origin+'/materials/'})
+        crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':label,'item':canonical})
+        graph.append({'@type':'BreadcrumbList','itemListElement':crumbs})
+    if key in ['supply','delivery'] or key in category_pages:
         graph.append({'@type':'Service','name':title.split(' |')[0],'provider':{'@id':origin+'/#organization'},'url':canonical})
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
-    robots='index,follow' if public_origin else 'noindex,nofollow'
-    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-7"><script type="application/ld+json">{schema}</script></head>'''
-    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-7"></script></body></html>'
+    robots=('noindex,follow' if key in legal_keys else 'index,follow') if public_origin else 'noindex,nofollow'
+    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-8"><script type="application/ld+json">{schema}</script></head>'''
+    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-8"></script></body></html>'
     path=dist/url.strip('/')
     path.mkdir(exist_ok=True,parents=True)
     (path/'index.html').write_text(html)
 (dist/'design-v22.css').write_text((root/'design.css').read_text())
 (dist/'site-v21.js').write_text((root/'site.js').read_text())
 (dist/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n' if public_origin else 'User-agent: *\nDisallow: /\n')
-(dist/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{origin}{url}</loc></url>' for url,_,_,_ in pages.values())+'</urlset>')
+(dist/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{origin}{url}</loc></url>' for key,(url,_,_,_) in pages.items() if key not in legal_keys)+'</urlset>')
