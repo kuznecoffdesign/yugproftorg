@@ -131,3 +131,31 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     if (target) {target.classList.add('is-visible'); observer.unobserve(target);}
   });
 }
+
+// One-shot count-up when the evidence cards enter view. Static final values
+// remain in the HTML for accessibility, no-JS and reduced-motion readers.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const block = document.querySelector('.market-numbers');
+  if (block) {
+    const values = [...block.querySelectorAll('[data-count]')];
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      block.classList.add('market-counting');
+      const started = performance.now();
+      const duration = 1250;
+      function frame(now) {
+        const progress = Math.min(1, (now - started) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        values.forEach(el => {el.textContent = String(Math.floor(Number(el.dataset.count) * eased));});
+        if (progress < 1) requestAnimationFrame(frame);
+        else {
+          values.forEach(el => {el.textContent = el.dataset.count;});
+          block.classList.remove('market-counting');
+        }
+      }
+      requestAnimationFrame(frame);
+    }, {threshold:.28});
+    observer.observe(block);
+  }
+}
