@@ -128,16 +128,16 @@ def request_dialog():
     <div class="request-dialog-inner">
     <button class="dialog-close" type="button" aria-label="Закрыть">{icon("X")}</button>
     <h2 id="request-title">Запросить расчёт</h2>
-    <p class="dialog-intro">Оставьте контакт и коротко опишите, что нужно поставить.</p>
+    <p class="dialog-intro">Оставьте контакт и коротко опишите, что нужно поставить.</p><div class="dialog-response">{icon("Clock3")} <span>Свяжемся с вами за <strong>15–30 минут</strong></span></div>
     {request_form('request')}
     <div class="dialog-direct"><h3>Или свяжитесь напрямую</h3>{direct_contacts()}</div></div></dialog>'''
 
 def facts():
     cards = [
-        ('Boxes', '12 направлений', 'Стройматериалы и оборудование'),
-        ('ClipboardList', 'Один поставщик', 'Комплектация всей заявки'),
-        ('Truck', 'Свой транспорт', 'Доставка на стройплощадку'),
-        ('MapPin', 'География поставок', 'Ростов-на-Дону, ЛНР и ДНР'),
+        ('Boxes', '12 направлений', 'Стройматериалы и оборудование в одной заявке.'),
+        ('ClipboardList', 'Один расчёт', 'Перечень позиций, количество и согласованная стоимость.'),
+        ('FileSearch', 'Подбор замен', 'Согласуем альтернативы по требованиям проекта до заказа.'),
+        ('Truck', 'Свой транспорт', 'Организуем доставку к согласованным этапам работ.'),
     ]
     content = ''.join(f'<div><div class="fact-icon">{icon(sym)}</div><strong>{title}</strong><span>{copy}</span></div>' for sym,title,copy in cards)
     return band(f'<div class="facts">{content}</div>', 'facts-band')
@@ -202,13 +202,15 @@ def faq(items, title='Частые вопросы'):
     return band(f'<div class="faq-layout faq-editorial"><div class="faq-intro"><h2>{title}</h2><p>Остались вопросы по вашему объекту? Обсудим напрямую.</p><a class="text-link" href="tel:{phone}">{icon("Phone")} Позвонить</a></div><div class="faq-list">{blocks}</div></div>','faq-band')
 
 common_questions = [
+    ('Когда ответите на заявку?', 'Свяжемся с вами за 15–30 минут. Срок подготовки расчёта зависит от состава спецификации, наличия и условий доставки.'),
+    ('Можно запросить расчёт для сравнения с другим поставщиком?', 'Да. Пришлите перечень материалов или часть сметы. Сверим позиции и предложим условия поставки по вашей задаче.'),
     ('Можно объединить разные материалы в одной заявке?', 'Да. Пришлите общий список: отделочные и инженерные материалы, крепёж, инструмент и другие позиции. Проверим возможность поставки по каждому наименованию.'),
     ('Можно заказать только часть сметы?', 'Да. Передайте перечень на один этап строительства или отдельную товарную группу. Необязательно передавать всю закупку объекта.'),
     ('Что делать, если нужна конкретная марка?', 'Укажите производителя и артикул. Проверим доступность. Если потребуется аналог, согласуем его с вами до закупки.'),
     ('Как узнать цену и срок поставки?', 'Пришлите список или спецификацию, количество, адрес объекта и нужную дату. Рассчитаем доступные позиции и уточним условия доставки.'),
     ('Можно доставлять материалы несколькими партиями?', 'Да, обсудим состав каждой партии и даты по вашему графику работ. Возможность и стоимость каждого рейса согласуем заранее.'),
     ('Куда доставляете материалы?', 'Работаем по Ростову-на-Дону, ЛНР и ДНР. Возможность рейса и стоимость зависят от адреса, объёма и условий приёмки.'),
-    ('Какие условия оплаты и документы?', 'Порядок оплаты, необходимые документы и условия сделки согласуем до заказа. Сообщите требования вашей организации при обращении.'),
+    ('Как уточнить НДС, минимальную партию и условия оплаты?', 'Укажите требования вашей организации и объём закупки. Уточним применимые условия, порядок оплаты и комплект документов до заказа.'),
 ]
 delivery_items = [
     ('Truck','Собственные грузовые машины','Организуем транспорт с учётом объёма заказа.'),
@@ -301,7 +303,7 @@ def material_sets(home=False):
           <label class="file-label">{icon("Paperclip")}<span><strong>Прикрепить смету</strong><small>PDF, Excel, Word — необязательно</small></span><input type="file" name="estimate" accept=".pdf,.xlsx,.xls,.doc,.docx,.csv,.txt,.jpg,.jpeg,.png" aria-label="Выбрать смету"></label><p class="file-name" data-file-name aria-live="polite" hidden></p>
           <div class="consent-row"><input id="picker-consent" type="checkbox" name="personal_consent" value="yes" required><label for="picker-consent">Я даю <a href="/consent/" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a>.</label></div>
           <div class="picker-actions"><button type="button" class="picker-back">Назад</button><button type="submit" class="cta calc-submit">Получить предложение {icon("ArrowRight")}</button></div>
-          <p class="form-feedback" data-form-feedback role="status" hidden></p>
+          <p class="picker-response">{icon("Clock3")} Свяжемся за 15–30 минут после получения заявки.</p><p class="form-feedback" data-form-feedback role="status" hidden></p>
         </div>
         <p class="picker-error" role="status" hidden></p>
         <noscript>Для подбора включите JavaScript или свяжитесь с нами по телефону.</noscript>
@@ -329,10 +331,10 @@ def first_order():
 
 def quote_evidence():
     example = """<div class="quote-sample"><div class="quote-sample-top"><div><strong>Спецификация на поставку</strong><small>Условный пример структуры КП</small></div><span class="quote-tag">Образец</span></div><div class="quote-table" role="table" aria-label="Пример позиций коммерческого предложения"><div class="quote-table-row quote-table-head" role="row"><span role="columnheader">Позиция</span><span role="columnheader">Объём</span><span role="columnheader">Уточняем</span></div><div class="quote-table-row" role="row"><strong role="cell">Плиточный клей</strong><span role="cell">500 кг</span><span role="cell">Марку</span></div><div class="quote-table-row" role="row"><strong role="cell">Кабель</strong><span role="cell">250 м</span><span role="cell">Сечение</span></div><div class="quote-table-row" role="row"><strong role="cell">Смесители</strong><span role="cell">30 шт.</span><span role="cell">Модель</span></div></div><div class="quote-sample-totals"><div><span>Материалы</span><strong>После проверки</strong></div><div><span>Доставка и даты партий</span><strong>По адресу</strong></div><div><span>Итог, оплата и документы</span><strong>В предложении</strong></div></div><p class="quote-example-note">Иллюстрация формата, не выданное КП и не данные реального заказа.</p></div>"""
-    return band(f"""<div class="quote-evidence"><div class="quote-copy"><h2>Сверьте предложение до закупки</h2><p>Сравнивайте не только цену материалов. В согласованном предложении важны комплектность, замены, общая стоимость с доставкой, даты партий и документы.</p><div class="quote-links"><a href="/zayavka.xlsx" class="quote-file">{icon_tile("FileSpreadsheet")}<span><strong>Бланк заявки</strong><small>Excel · заполните свой список</small></span>{icon("Download")}</a><a href="/yugproftorg.pdf" class="quote-file">{icon_tile("FileText")}<span><strong>Презентация компании</strong><small>PDF · направления поставки</small></span>{icon("ArrowRight")}</a></div>{request_button("Получить предложение","Расчёт по смете","cta orange")}</div><div class="quote-sheet">{example}</div></div>""", 'quote-band')
+    return band(f"""<div class="quote-evidence"><div class="quote-copy"><h2>Уже есть предложение от поставщика?</h2><p>Пришлите свою смету или перечень позиций на альтернативный расчёт. Сравните состав заказа, стоимость с доставкой, варианты замен и условия поставки.</p><div class="quote-links"><a href="/zayavka.xlsx" class="quote-file">{icon_tile("FileSpreadsheet")}<span><strong>Бланк заявки</strong><small>Excel · заполните свой список</small></span>{icon("Download")}</a><a href="/yugproftorg.pdf" class="quote-file">{icon_tile("FileText")}<span><strong>Презентация компании</strong><small>PDF · направления поставки</small></span>{icon("ArrowRight")}</a></div>{request_button("Запросить альтернативный расчёт","Альтернативный расчёт","cta orange")}<p class="quote-low-risk">Можно начать с одной партии или отдельного раздела сметы.</p></div><div class="quote-sheet">{example}</div></div>""", 'quote-band')
 
 def home_contact():
-    return band(f"""<div class="home-contact" id="request"><div class="home-contact-copy"><h2>Есть смета? Начнём с неё.</h2><p>Отправьте ваш список материалов или обсудите закупку по телефону. Необязательно передавать снабжение всего объекта.</p>{request_button('Отправить смету '+icon('Paperclip'),'Расчёт готовой сметы','cta orange')}<a class="home-phone" href="tel:{phone}">{icon("Phone")}<span>8 (929) 819-22-22</span></a></div><div class="home-contact-art">{photo('hero-contact.png','Предметная иллюстрация телефона и документации')}</div><div class="home-contact-mail"><a href="mailto:{email}">{icon("Mail")} {email}</a><a href="/kontakty/">Все контакты {icon("ArrowRight")}</a></div></div>""",'contact-band')
+    return band(f"""<div class="home-contact" id="request"><div class="home-contact-copy"><h2>Рассчитаем поставку на ваш объект</h2><p>Пришлите смету, спецификацию или список материалов. Уточним потребность и подготовим предложение с учётом доставки.</p><div class="closing-response">{icon("Clock3")}<span><strong>15–30 минут</strong> — время ответа на обращение</span></div>{request_button('Отправить смету '+icon('Paperclip'),'Расчёт готовой сметы','cta orange')}<a class="home-phone" href="tel:{phone}">{icon("Phone")}<span><small>Обсудить закупку по телефону</small>8 (929) 819-22-22</span></a></div><div class="home-contact-art">{photo('hero-contact.png','Предметная иллюстрация телефона и документации')}</div><div class="home-contact-mail"><a href="mailto:{email}">{icon("Mail")} {email}</a><a href="/kontakty/">Все контакты {icon("ArrowRight")}</a></div></div>""",'contact-band')
 
 main_home = home_hero + facts() + assortment() + material_sets(home=True) + market_evidence() + quote_evidence() + split_feature('Доставим материалы прямо на стройку','Согласуем рейс с готовностью заказа и вашим графиком работ.','truck.webp','Иллюстрация грузовой доставки на стройку',delivery_items,'/dostavka/','Подробнее о доставке',reverse=True) + faq(common_questions) + home_contact()
 
@@ -473,8 +475,8 @@ for key,(url,title,desc,label) in pages.items():
         graph.append({'@type':'Service','name':title.split(' |')[0],'provider':{'@id':origin+'/#organization'},'url':canonical})
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
     robots=('noindex,follow' if key in legal_keys else 'index,follow') if public_origin else 'noindex,nofollow'
-    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-8"><script type="application/ld+json">{schema}</script></head>'''
-    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-8"></script></body></html>'
+    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-9"><script type="application/ld+json">{schema}</script></head>'''
+    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-9"></script></body></html>'
     path=dist/url.strip('/')
     path.mkdir(exist_ok=True,parents=True)
     (path/'index.html').write_text(html)

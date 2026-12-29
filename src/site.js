@@ -63,7 +63,20 @@ if (requestDialog && typeof requestDialog.showModal === 'function') {
     trigger.addEventListener('click', event => {
       event.preventDefault();
       previousTrigger = trigger;
-      requestForm.elements.category.value = trigger.dataset.request || '';
+      const category = trigger.dataset.request || '';
+      requestForm.elements.category.value = category;
+      const title = requestDialog.querySelector('#request-title');
+      const intro = requestDialog.querySelector('.dialog-intro');
+      if (category === 'Альтернативный расчёт') {
+        title.textContent = 'Сравнить условия закупки';
+        intro.textContent = 'Пришлите перечень или часть сметы. Уточним позиции, доставку и условия, чтобы вы могли сравнить предложения.';
+      } else if (['Расчёт готовой сметы','Расчёт по смете'].includes(category)) {
+        title.textContent = 'Расчёт по вашей смете';
+        intro.textContent = 'Приложите готовую смету или напишите список материалов. Выбирать категории вручную не нужно.';
+      } else {
+        title.textContent = 'Запросить расчёт';
+        intro.textContent = 'Оставьте контакт и коротко опишите, что нужно поставить.';
+      }
       requestForm.elements.personal_consent.checked = false;
       requestForm.querySelector('[data-form-feedback]').hidden = true;
       requestDialog.showModal();
