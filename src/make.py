@@ -152,7 +152,7 @@ def product_list(items, ids=False):
 
 def assortment():
     cards = ''.join(f'<a class="catalog-card catalog-card-{i}" href="/materials/#{items[0][0]}"><div class="catalog-card-photo">{photo(file,title)}</div><div class="catalog-card-copy"><h3>{title}</h3><ul>{{items_html}}</ul><span class="catalog-card-action">Подробнее {icon("ArrowRight")}</span></div></a>'.replace('{items_html}', ''.join(f'<li>{item[1]}</li>' for item in items)) for i,(title,file,items) in enumerate(groups))
-    return band('<div id="materials">'+headline('Что поставляем','Строительные материалы и оборудование — по отдельным направлениям или в одной заявке.')+f'<div class="catalog-mosaic">{cards}</div><div class="catalog-bottom"><p>Нужны конкретные марки или позиции из разных групп?</p>{request_button("Рассчитать список","","cta orange")}{button("Весь ассортимент","/materials/","text-link")}</div></div>', 'assortment')
+    return band('<div id="materials">'+headline('Что поставляем','Строительные материалы и оборудование — по отдельным направлениям или в одной заявке.')+f'<div class="catalog-mosaic">{cards}</div><div class="catalog-bottom"><p>Нужны конкретные марки или позиции из разных групп?</p>{button("Подобрать материалы","#quick-calc","cta orange")}{button("Весь ассортимент","/materials/","text-link")}</div></div>', 'assortment')
 
 def split_feature(title, lead, file, alt, items, href=None, link='', reverse=False, dark=False, section_id=''):
     entries = ''.join(f'<div class="feature-item">{icon_tile(symbol)}<div><h3>{heading}</h3><p>{body}</p></div></div>' for symbol,heading,body in items)
@@ -222,13 +222,13 @@ def format_cards(title, entries):
 
 def market_evidence():
     return band(f"""<div class="market-evidence">
-    <div class="market-heading"><h2>Снабжение забирает время даже у крупных компаний</h2><p>Поиск поставщиков, согласования и координация поставок отнимают ресурс отдела закупок. ЮгПрофТорг берёт эти задачи на себя в пределах согласованной заявки.</p></div>
+    <div class="market-heading"><h2>Закупки проще, когда за поставку отвечает один поставщик</h2><p>Поиск поставщиков, согласования и координация поставок отнимают ресурс отдела закупок. ЮгПрофТорг берёт эти задачи на себя в пределах согласованной заявки.</p></div>
     <div class="market-proof">
       <div class="market-numbers">
       <article><span class="market-kicker">Нагрузка на закупщика</span><strong aria-label="Более 20"><span class="count-value" data-count="20" aria-hidden="true">20</span><span class="count-plus" aria-hidden="true">+</span></strong><h3>Процедур в месяц</h3><p>На одного специалиста в половине строительных компаний из исследования.</p></article>
       <article><span class="market-kicker">Сроки закрытия заявок</span><strong aria-label="От 2 до 3"><span class="market-range" aria-hidden="true">2–3</span></strong><h3>Недели на заявку</h3><p>Такой срок закрытия заявок отметили 40% опрошенных строительных компаний.</p></article>
       </div>
-      <article class="market-solution"><span class="market-solution-label">{icon("Check")} Что меняет ЮгПрофТорг</span><h3>Один поставщик вместо нескольких запросов</h3><div class="market-answer"><span class="market-answer-icon">{icon("ClipboardList")}</span><div><strong>Меньше отдельных расчётов</strong><p>Объединяем разные материалы в одной спецификации и проверяем позиции за вас.</p></div></div><div class="market-answer"><span class="market-answer-icon">{icon("Truck")}</span><div><strong>Меньше координации</strong><p>Согласуем состав, замены и график в одном контакте, организуем доставку.</p></div></div>{request_button('Отправить смету','','cta')}</article>
+      <article class="market-solution"><span class="market-solution-label">{icon("Check")} Что меняет ЮгПрофТорг</span><h3>Один список. Один поставщик.</h3><div class="market-answer"><span class="market-answer-icon">{icon("ClipboardList")}</span><div><strong>Один согласованный перечень</strong><p>Объединяем разные материалы в одной спецификации и проверяем позиции за вас.</p></div></div><div class="market-answer"><span class="market-answer-icon">{icon("Truck")}</span><div><strong>Единый контакт и доставка</strong><p>Согласуем состав, замены и график в одном контакте, организуем доставку.</p></div></div>{request_button('Отправить смету','','cta')}</article>
     </div>
     <p class="market-source">Источник отраслевых данных: <a href="https://www.b2b-center.ru/news/?id=508&amp;lang=eng" target="_blank" rel="noopener noreferrer">B2B-Center, 24.06.2025</a>. Исследование 750 средних и крупных предприятий России разных отраслей (выручка от 7 млрд ₽). Это показатели отраслевой выборки, не обещание сроков ЮгПрофТорг.</p></div>""",'market-band')
 
@@ -259,20 +259,31 @@ def supply_example():
     tiles=''.join(f'<div class="bundle-item">{photo(file,title)}<div><strong>{title}</strong><span>{desc}</span></div></div>' for file,title,desc in goods)
     return band(f'<div class="work-example bundle-example"><div class="work-copy"><h2>Разные материалы — одна заявка</h2><p>Не нужно отправлять отдельный запрос на каждый вид работ. Объедините всё, что требуется объекту, в одном списке или приложите готовую смету.</p>{request_button("Рассчитать свой перечень","Комплексная закупка","cta orange")}</div><div class="bundle-visual"><div class="bundle-inputs">{tiles}</div><div class="bundle-connector" aria-hidden="true"><span></span><i></i></div><div class="bundle-output">{icon("ClipboardList")}<div><strong>Одна заявка на расчёт</strong><span>Проверим наличие, согласуем состав, стоимость и поставку.</span></div></div></div></div>','example-band')
 
-def material_sets():
+def material_sets(home=False):
     choices = ''.join(f'<label class="picker-choice"><input type="checkbox" name="direction" value="{escape(title,quote=True)}"><span>{photo(file,"")}<strong>{title}</strong>{icon("Check")}</span></label>' for title,file,_ in groups)
-    return band(f"""<div class="quick-calc picker" id="quick-calc">
-      <div class="calc-intro"><h2>Подберём материалы под вашу задачу</h2><p>Выберите нужные направления, укажите, что требуется объекту. Проверим позиции и подготовим предложение с учётом доставки.</p><div class="calc-art">{photo('hero-materials.png','Предметная иллюстрация материалов')}</div><div class="picker-outcome">{icon_tile("ClipboardList")}<div><strong>Что будет в расчёте</strong><small>Позиции, количество, цены и условия доставки</small></div></div></div>
+    n = 2 if home else 1
+    progress = ('<span data-progress="1" aria-current="step"><b>1</b> Задача</span><i></i>' if home else '')
+    current = '' if home else ' aria-current="step"'
+    progress += f'<span data-progress="{n}"{current}><b>{n}</b> Материалы</span><i></i><span data-progress="{n+1}"><b>{n+1}</b> Контакт</span>'
+    tasks = [('Комплектация объекта','Building2','Разные группы по общей смете'),('Разовая закупка','Boxes','Материалы для конкретного вида работ'),('Поставка по этапам','CalendarDays','Несколько партий по графику'),('Расчёт готовой сметы','FileSpreadsheet','Есть ведомость или перечень')]
+    task_options = ''.join(f'<label class="picker-task"><input type="radio" name="task" value="{title}"><span>{icon_tile(sym)}<strong>{title}</strong><small>{desc}</small>{icon("Check")}</span></label>' for title,sym,desc in tasks)
+    task_step = f'<div data-picker-step="1" class="picker-step"><h3 tabindex="-1">Какую задачу нужно решить?</h3><div class="picker-task-grid">{task_options}</div><button type="button" class="cta picker-next" data-next="task">Продолжить {icon("ArrowRight")}</button><a class="picker-skip" href="#request" data-request="Расчёт готовой сметы">{icon("Paperclip")} Уже есть смета? Отправить без подбора</a></div>' if home else ''
+    step_hidden = ' hidden' if home else ''
+    back = '<button type="button" class="picker-back">Назад</button>' if home else ''
+    title = 'Соберите заявку под ваш объект' if home else 'Подберём материалы под вашу задачу'
+    return band(f"""<div class="quick-calc picker {'home-picker' if home else ''}" id="quick-calc">
+      <div class="calc-intro"><h2>{title}</h2><p>Выберите нужные направления, укажите, что требуется объекту. Проверим позиции и подготовим предложение с учётом доставки.</p><div class="calc-art">{photo('hero-materials.png','Предметная иллюстрация материалов')}</div><div class="picker-outcome">{icon_tile("ClipboardList")}<div><strong>Что будет в расчёте</strong><small>Позиции, количество, цены и условия доставки</small></div></div></div>
       <form class="calc-form request-form picker-form" id="quick-calc-form">
         <input type="hidden" name="category" value="Подбор материалов"><input type="hidden" name="comment">
-        <div class="picker-progress" aria-label="Шаги подбора"><span data-progress="1" aria-current="step"><b>1</b> Материалы</span><i></i><span data-progress="2"><b>2</b> Доставка и контакт</span></div>
-        <div data-picker-step="1" class="picker-step">
+        <div class="picker-progress" aria-label="Шаги подбора">{progress}</div>
+        {task_step}
+        <div data-picker-step="{n}" class="picker-step"{step_hidden}>
           <h3 tabindex="-1">Что нужно поставить?</h3><p class="picker-hint">Можно выбрать несколько направлений</p>
           <div class="picker-options">{choices}</div>
           <label class="picker-details">Позиции и количество <span class="optional">необязательно</span><textarea name="materials_text" rows="2" maxlength="900" placeholder="Например, плиточный клей — 500 кг, плитка — 80 м²"></textarea></label>
-          <button type="button" class="cta picker-next">Далее {icon("ArrowRight")}</button>
+          <div class="picker-actions materials-actions">{back}<button type="button" class="cta picker-next" data-next="materials">Далее {icon("ArrowRight")}</button></div>
         </div>
-        <div data-picker-step="2" class="picker-step" hidden>
+        <div data-picker-step="{n+1}" class="picker-step" hidden>
           <h3 tabindex="-1">Куда доставить материалы?</h3>
           <div class="picker-summary" id="picker-summary" aria-live="polite"></div>
           <label>Город или адрес объекта<input name="city" required maxlength="120" placeholder="Например, Ростов-на-Дону"></label>
@@ -300,7 +311,15 @@ def about_scope():
 def first_order():
     return band(headline('Начните с одной закупки','Чтобы оценить, подходит ли ЮгПрофТорг вашему объекту, не нужно сразу передавать все снабжение.')+"""<div class="first-order"><div><h3>Что можно проверить при первом обращении</h3><ul><li>Можем ли закрыть ваш список или отдельный раздел.</li><li>Как устроен подбор и согласование изменений.</li><li>Как предложенная цена и сроки соотносятся с вашими условиями.</li><li>Какие документы и условия расчёта доступны для вашей организации.</li></ul></div><div><h3>Отправьте текущую заявку</h3><p>Начните с реальной потребности объекта. Это позволит сравнить предложение без абстрактных обещаний.</p>"""+request_button('Отправить список','','cta orange')+"""</div></div>""",'soft-band')
 
-main_home = home_hero + facts() + assortment() + market_evidence() + benefits() + split_feature('Комплексное снабжение строительных организаций','ЮгПрофТорг берёт на себя подбор, закупку и доставку материалов для вашего объекта.','supply-dispatch.webp','Иллюстрация комплектации заказа',supply_items,'/snabzhenie/','Подробнее о снабжении',dark=True) + process() + split_feature('Доставим материалы прямо на стройку','Согласуем рейс с готовностью заказа и вашим графиком работ.','truck.webp','Иллюстрация грузовой доставки на стройку',delivery_items,'/dostavka/','Подробнее о доставке',reverse=True) + conditions() + faq(common_questions) + contact()
+def quote_evidence():
+    rows = [('FileSearch','Состав','Проверяем доступность нужных позиций. Если требуется замена, отдельно согласуем её.'),('FileText','Итоговая стоимость','Стоимость согласованного перечня материалов и доставки на объект.'),('CalendarDays','График и условия','Уточняем готовность заказа, даты рейсов, порядок оплаты и документы.')]
+    items = ''.join(f'<div class="quote-line">{icon_tile(sym)}<div><strong>{title}</strong><p>{copy}</p></div></div>' for sym,title,copy in rows)
+    return band(f"""<div class="quote-evidence"><div class="quote-copy"><h2>Сначала предложение. Потом решение о закупке.</h2><p>Сравните состав заказа, цену и условия до оплаты. Для первого обращения достаточно списка материалов или готовой сметы.</p><div class="quote-links"><a href="/zayavka.xlsx" class="quote-file">{icon_tile("FileSpreadsheet")}<span><strong>Бланк заявки</strong><small>Excel · заполните свой список</small></span>{icon("Download")}</a><a href="/yugproftorg.pdf" class="quote-file">{icon_tile("FileText")}<span><strong>Презентация компании</strong><small>PDF · направления поставки</small></span>{icon("ArrowRight")}</a></div></div><div class="quote-sheet"><div class="quote-sheet-head"><div class="quote-sheet-icon">{icon("ListChecks")}</div><div><h3>Что согласуем в предложении</h3><p>До оформления заказа</p></div></div>{items}{request_button("Получить предложение","Расчёт по смете","cta")}</div></div>""", 'quote-band')
+
+def home_contact():
+    return band(f"""<div class="home-contact" id="request"><div class="home-contact-copy"><h2>Есть смета? Начнём с неё.</h2><p>Отправьте ваш список материалов или обсудите закупку по телефону. Необязательно передавать снабжение всего объекта.</p>{request_button('Отправить смету '+icon('Paperclip'),'Расчёт готовой сметы','cta orange')}<a class="home-phone" href="tel:{phone}">{icon("Phone")}<span>8 (929) 819-22-22</span></a></div><div class="home-contact-art">{photo('hero-contact.png','Предметная иллюстрация телефона и документации')}</div><div class="home-contact-mail"><a href="mailto:{email}">{icon("Mail")} {email}</a><a href="/kontakty/">Все контакты {icon("ArrowRight")}</a></div></div>""",'contact-band')
+
+main_home = home_hero + facts() + assortment() + material_sets(home=True) + market_evidence() + quote_evidence() + split_feature('Доставим материалы прямо на стройку','Согласуем рейс с готовностью заказа и вашим графиком работ.','truck.webp','Иллюстрация грузовой доставки на стройку',delivery_items,'/dostavka/','Подробнее о доставке',reverse=True) + faq(common_questions) + home_contact()
 
 main_supply = inner_hero('supply','Комплексное снабжение строительных объектов','От закупки материалов на отдельный вид работ до поставок по графику строительства. Работаем по вашей спецификации: подбираем, комплектуем и привозим заказ.','hero-supply.png','Предметная иллюстрация комплекта строительных материалов','Отправить спецификацию')
 main_supply += decision_compare()
@@ -326,7 +345,7 @@ for i,(title,file,items) in enumerate(groups):
 
 main_materials = inner_hero('materials','Строительные материалы и оборудование','От отделки и инженерных систем до инструмента и крепежа. Поставляем материалы по спецификации, проверяем нужные марки и подбираем варианты под требования проекта.','hero-materials.png','Предметная иллюстрация ассортимента стройматериалов и оборудования','Запросить расчёт')
 main_materials += band(headline('Ассортимент','12 товарных направлений. Укажите нужные позиции, артикулы и количество — проверим возможность поставки.')+'<div class="compact-catalog" id="materials">'+catalog+'</div>', 'catalog-band')
-main_materials += material_sets() + brands()
+main_materials += material_sets()
 main_materials += split_feature('Нужна точная марка или допустим аналог?','При подборе важно сохранить требования проекта, а не только найти товар с похожим названием.','supply-dispatch.webp','Иллюстрация комплектации заказа',[
     ('FileSearch','Товар по артикулу','Проверяем возможность поставки конкретной марки и модели.'),
     ('ListChecks','Подбор по характеристикам','Если марка не указана, потребуется назначение, размер или другие параметры из проекта.'),
@@ -424,8 +443,8 @@ for key,(url,title,desc,label) in pages.items():
         graph.append({'@type':'Service','name':title.split(' |')[0],'provider':{'@id':origin+'/#organization'},'url':canonical})
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
     robots='index,follow' if public_origin else 'noindex,nofollow'
-    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-4"><script type="application/ld+json">{schema}</script></head>'''
-    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-4"></script></body></html>'
+    head=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="robots" content="{robots}"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{origin}/load.webp"><link rel="preload" href="/fonts/manrope-regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design-v22.css?v=20261229-5"><script type="application/ld+json">{schema}</script></head>'''
+    html=head+f'<body class="page-{key}" id="top">'+header(key)+'<main>'+bodies[key]+'</main>'+footer()+request_dialog()+'<script defer src="/site-v21.js?v=20261229-5"></script></body></html>'
     path=dist/url.strip('/')
     path.mkdir(exist_ok=True,parents=True)
     (path/'index.html').write_text(html)

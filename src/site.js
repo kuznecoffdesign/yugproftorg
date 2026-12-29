@@ -167,43 +167,56 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }
 }
 
-// Two-step task picker. No catalogue prices are assumed.
+// A three-step picker on the home page and two-step picker in the catalogue.
 const calc = document.getElementById('quick-calc-form');
 if (calc) {
   const f = calc.elements;
   const steps = [...calc.querySelectorAll('[data-picker-step]')];
   const options = [...calc.querySelectorAll('[name="direction"]')];
+  const taskOptions = [...calc.querySelectorAll('[name="task"]')];
   const error = calc.querySelector('.picker-error');
   const summary = calc.querySelector('#picker-summary');
+  const materialStep = taskOptions.length ? 2 : 1;
+  const finalStep = materialStep + 1;
+  let activeStep = 1;
   const selected = () => options.filter(el => el.checked).map(el => el.value);
+  const task = () => taskOptions.find(el=>el.checked)?.value || '';
+  const showError = (text, control) => {
+    error.textContent = text; error.hidden = false; control?.focus();
+  };
   const showStep = (step, focus = true) => {
+    activeStep = step;
     steps.forEach(el => {el.hidden = Number(el.dataset.pickerStep) !== step;});
     calc.querySelectorAll('[data-progress]').forEach(el => {
       if (Number(el.dataset.progress) === step) el.setAttribute('aria-current','step');
       else el.removeAttribute('aria-current');
     });
     error.hidden = true;
-    if (step === 2) summary.textContent = selected().join(' · ') || 'Материалы по вашему списку';
-    if (focus) steps[step-1].querySelector('h3').focus({preventScroll:true});
-  };
-  calc.querySelector('.picker-next').addEventListener('click', () => {
-    if (!selected().length && !f.materials_text.value.trim()) {
-      error.textContent = 'Выберите направление или опишите материалы.';
-      error.hidden = false; options[0].focus(); return;
+    if (step === finalStep) summary.textContent = [task(), selected().join(' · ') || 'Материалы по вашему списку'].filter(Boolean).join(' — ');
+    if (focus) {
+      const heading = steps[step-1].querySelector('h3');
+      heading.focus({preventScroll:true});
+      const box = calc.getBoundingClientRect();
+      if (box.top < 0 || box.top > innerHeight * .35) calc.scrollIntoView({block:'start',behavior:'auto'});
     }
-    showStep(2);
-  });
-  calc.querySelector('.picker-back').addEventListener('click',()=>showStep(1));
+  };
+  calc.querySelectorAll('.picker-next').forEach(button=>button.addEventListener('click', () => {
+    if (button.dataset.next === 'task' && !task()) {showError('Выберите задачу.', taskOptions[0]); return;}
+    if (button.dataset.next === 'materials' && !selected().length && !f.materials_text.value.trim() && task() !== 'Расчёт готовой сметы') {
+      showError('Выберите направление или опишите материалы.',options[0]); return;
+    }
+    showStep(activeStep+1);
+  }));
+  calc.querySelectorAll('.picker-back').forEach(button=>button.addEventListener('click',()=>showStep(activeStep-1)));
   document.querySelectorAll('[data-calc-material]').forEach(link => link.addEventListener('click', () => {
     const option = options.find(el => el.value === link.dataset.calcMaterial);
     if(option) option.checked = true;
-    showStep(1,false);
+    showStep(materialStep,false);
   }));
   calc.addEventListener('input', () => { error.hidden = true; });
-  // Capture before the existing request handler so the user's selected context is included.
   calc.addEventListener('submit', event => {
-    if (steps[1].hidden) {event.preventDefault();event.stopImmediatePropagation();return;}
-    f.category.value = selected().join(', ') || 'Материалы по списку';
+    if (activeStep !== finalStep) {event.preventDefault();event.stopImmediatePropagation();return;}
+    f.category.value = [task(),selected().join(', ') || 'Материалы по списку'].filter(Boolean).join(' — ');
     f.comment.value = ['Материалы: '+(f.materials_text.value.trim() || 'Уточнить по выбранным направлениям'),
       'Город или адрес: '+f.city.value.trim()].join('\n');
   }, true);
